@@ -21,70 +21,126 @@
                 <input type="hidden" th:field="*{id}"/>
 
                 <div class="row g-3">
+
+                    <!-- Nombre -->
                     <div class="col-md-6">
-                        <label class="form-label">Nombre</label>
+                        <label class="form-label">Nombre del Torneo <span class="text-danger">*</span></label>
                         <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{nombre}" required/>
+                               th:field="*{nombre}" placeholder="Ej: Copa Nacional 2025" required/>
                     </div>
 
+                    <!-- Juego (dropdown dinámico desde BD) -->
                     <div class="col-md-6">
-                        <label class="form-label">Juego</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{juego}"/>
+                        <label class="form-label">Juego <span class="text-danger">*</span></label>
+                        <select id="gameSelect" class="form-select bg-dark text-light border-secondary"
+                                onchange="autoFillGameFields(this)" required>
+                            <option value="">— Seleccionar juego —</option>
+                            <option th:each="game : ${games}"
+                                    th:value="${game.nombre}"
+                                    th:text="${game.nombre}"
+                                    th:attr="data-categoria=${game.categoria},
+                                             data-subgenero=${game.subGenero},
+                                             data-id=${game.id}"
+                                    th:selected="${tournament.juego != null and tournament.juego == game.nombre}">
+                            </option>
+                        </select>
+                        <!-- campo hidden que recibe el valor para bind con el modelo -->
+                        <input type="hidden" id="juegoHidden" th:field="*{juego}"/>
                     </div>
 
+                    <!-- Categoría (auto-rellenado, solo lectura) -->
                     <div class="col-md-4">
-                        <label class="form-label">Categor&iacute;a Juego</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{categoriaJuego}"/>
+                        <label class="form-label">Categoría</label>
+                        <input type="text" id="categoriaJuego"
+                               class="form-control bg-dark text-light border-secondary"
+                               th:field="*{categoriaJuego}" readonly
+                               placeholder="Se rellena al elegir juego"/>
                     </div>
 
+                    <!-- Sub-género (auto-rellenado, solo lectura) -->
                     <div class="col-md-4">
-                        <label class="form-label">Sub-G&eacute;nero Juego</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{subGeneroJuego}"/>
+                        <label class="form-label">Sub-Género</label>
+                        <input type="text" id="subGeneroJuego"
+                               class="form-control bg-dark text-light border-secondary"
+                               th:field="*{subGeneroJuego}" readonly
+                               placeholder="Se rellena al elegir juego"/>
                     </div>
 
+                    <!-- Formato Torneo -->
                     <div class="col-md-4">
                         <label class="form-label">Formato Torneo</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{formatoTorneo}"/>
+                        <select class="form-select bg-dark text-light border-secondary"
+                                th:field="*{formatoTorneo}">
+                            <option value="">— Seleccionar —</option>
+                            <option value="eliminacion_simple">Eliminación Simple</option>
+                            <option value="doble_eliminacion">Doble Eliminación</option>
+                            <option value="round_robin">Round Robin</option>
+                        </select>
                     </div>
 
+                    <!-- Formato Partidas -->
                     <div class="col-md-4">
                         <label class="form-label">Formato Partidas</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{formatoPartidas}"/>
+                        <select class="form-select bg-dark text-light border-secondary"
+                                th:field="*{formatoPartidas}">
+                            <option value="">— Seleccionar —</option>
+                            <option value="bo1">BO1 (Mejor de 1)</option>
+                            <option value="bo3">BO3 (Mejor de 3)</option>
+                            <option value="bo5">BO5 (Mejor de 5)</option>
+                        </select>
                     </div>
 
+                    <!-- Estado -->
                     <div class="col-md-4">
                         <label class="form-label">Estado</label>
                         <select class="form-select bg-dark text-light border-secondary" th:field="*{estado}">
-                            <option value="">Seleccionar...</option>
+                            <option value="">— Seleccionar —</option>
+                            <option value="borrador">Borrador</option>
                             <option value="inscripciones_abiertas">Inscripciones Abiertas</option>
+                            <option value="inscripciones_cerradas">Inscripciones Cerradas</option>
                             <option value="en_curso">En Curso</option>
                             <option value="finalizado">Finalizado</option>
                         </select>
                     </div>
 
-                    <div class="col-md-4">
-                        <label class="form-label">Max Equipos</label>
+                    <!-- Max / Min Equipos -->
+                    <div class="col-md-2">
+                        <label class="form-label">Mín. Equipos</label>
                         <input type="number" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{maxEquipos}"/>
+                               th:field="*{minEquipos}" min="2" placeholder="4"/>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Máx. Equipos</label>
+                        <input type="number" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{maxEquipos}" min="2" placeholder="16"/>
                     </div>
 
-                    <div class="col-md-6">
+                    <!-- Premio y Moneda -->
+                    <div class="col-md-4">
                         <label class="form-label">Premio Total</label>
                         <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{premioTotal}"/>
+                               th:field="*{premioTotal}" placeholder="0.00"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Moneda</label>
+                        <select class="form-select bg-dark text-light border-secondary" th:field="*{moneda}">
+                            <option value="">— Seleccionar —</option>
+                            <option value="USD">USD — Dólar</option>
+                            <option value="MXN">MXN — Peso Mexicano</option>
+                            <option value="ARS">ARS — Peso Argentino</option>
+                            <option value="COP">COP — Peso Colombiano</option>
+                            <option value="EUR">EUR — Euro</option>
+                        </select>
                     </div>
 
-                    <div class="col-md-6">
-                        <label class="form-label">Moneda</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{moneda}"/>
+                    <!-- Descripción -->
+                    <div class="col-12">
+                        <label class="form-label">Descripción</label>
+                        <textarea class="form-control bg-dark text-light border-secondary" rows="2"
+                                  th:field="*{descripcion}" placeholder="Descripción breve del torneo..."></textarea>
                     </div>
-                </div>
+
+                </div><!-- /row -->
 
                 <div class="mt-4 d-flex gap-2">
                     <button type="submit" class="btn btn-accent">
@@ -99,5 +155,34 @@
     </div>
 
 </div>
+
+<script th:inline="javascript">
+    // Auto-rellena categoría y sub-género al seleccionar un juego
+    function autoFillGameFields(select) {
+        const opt = select.options[select.selectedIndex];
+        document.getElementById('juegoHidden').value    = opt.value;
+        document.getElementById('categoriaJuego').value  = opt.dataset.categoria  || '';
+        document.getElementById('subGeneroJuego').value  = opt.dataset.subgenero   || '';
+    }
+
+    // Al cargar la página en modo EDICIÓN, sincronizar el select con el valor guardado
+    document.addEventListener('DOMContentLoaded', function () {
+        const hidden = document.getElementById('juegoHidden');
+        const select = document.getElementById('gameSelect');
+        if (hidden.value) {
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === hidden.value) {
+                    select.selectedIndex = i;
+                    // Rellenar si los campos de solo lectura están vacíos (creación nueva)
+                    const cat = document.getElementById('categoriaJuego');
+                    const sub = document.getElementById('subGeneroJuego');
+                    if (!cat.value) cat.value = select.options[i].dataset.categoria || '';
+                    if (!sub.value) sub.value = select.options[i].dataset.subgenero  || '';
+                    break;
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

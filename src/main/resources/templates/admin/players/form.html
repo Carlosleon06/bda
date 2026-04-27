@@ -19,58 +19,86 @@
             <form th:action="@{/admin/players/save}" th:object="${player}" method="post">
                 <input type="hidden" th:field="*{id}" />
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="gamertag" class="form-label">Gamertag</label>
+                <div class="row g-3">
+
+                    <!-- Gamertag y Nombre Real -->
+                    <div class="col-md-6">
+                        <label for="gamertag" class="form-label">Gamertag <span class="text-danger">*</span></label>
                         <input type="text" id="gamertag" th:field="*{gamertag}"
                                class="form-control bg-dark text-light border-secondary"
                                placeholder="Gamertag del jugador" required />
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="nombreReal" class="form-label">Nombre Real</label>
+                    <div class="col-md-6">
+                        <label for="nombreReal" class="form-label">Nombre Real <span class="text-danger">*</span></label>
                         <input type="text" id="nombreReal" th:field="*{nombreReal}"
                                class="form-control bg-dark text-light border-secondary"
                                placeholder="Nombre completo" required />
                     </div>
-                </div>
 
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" id="email" th:field="*{email}"
-                           class="form-control bg-dark text-light border-secondary"
-                           placeholder="correo@ejemplo.com" required />
-                </div>
-
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label for="rol" class="form-label">Rol</label>
-                        <input type="text" id="rol" th:field="*{rol}"
+                    <!-- Email -->
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                        <input type="email" id="email" th:field="*{email}"
                                class="form-control bg-dark text-light border-secondary"
-                               placeholder="Ej: DPS, Support, IGL" required />
+                               placeholder="correo@ejemplo.com" required />
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="pais" class="form-label">Pais</label>
+
+                    <!-- País -->
+                    <div class="col-md-6">
+                        <label for="pais" class="form-label">País <span class="text-danger">*</span></label>
                         <input type="text" id="pais" th:field="*{pais}"
                                class="form-control bg-dark text-light border-secondary"
-                               placeholder="Pais de origen" required />
+                               placeholder="País de origen" required />
                     </div>
-                    <div class="col-md-4 mb-3">
+
+                    <!-- Juego principal (dropdown desde BD) -->
+                    <div class="col-md-6">
+                        <label class="form-label">Juego Principal</label>
+                        <select id="gameSelect" class="form-select bg-dark text-light border-secondary"
+                                onchange="onGameChange(this)">
+                            <option value="">— Sin juego principal —</option>
+                            <option th:each="game : ${games}"
+                                    th:value="${game.nombre}"
+                                    th:text="${game.nombre} + ' · ' + ${game.categoria}"
+                                    th:attr="data-id=${game.id},
+                                             data-roles=${game.rolesDisponibles != null ? #strings.listJoin(game.rolesDisponibles, ',') : ''}">
+                            </option>
+                        </select>
+                        <!-- Hidden para bind: juegoPrincipal es un Map, se maneja en el controlador -->
+                        <input type="hidden" id="juegoPrincipalNombre" name="juegoPrincipalNombre"/>
+                        <input type="hidden" id="juegoPrincipalId"     name="juegoPrincipalId"/>
+                    </div>
+
+                    <!-- Rol (se auto-rellena con roles del juego seleccionado) -->
+                    <div class="col-md-6">
+                        <label for="rol" class="form-label">Rol</label>
+                        <select id="rolSelect" class="form-select bg-dark text-light border-secondary"
+                                th:field="*{rol}">
+                            <option value="">— Seleccionar juego primero —</option>
+                            <!-- Rol actual al editar: se preserva vía th:field -->
+                        </select>
+                    </div>
+
+                    <!-- Rango -->
+                    <div class="col-md-6">
                         <label for="rangoActual" class="form-label">Rango Actual</label>
                         <input type="text" id="rangoActual" th:field="*{rangoActual}"
                                class="form-control bg-dark text-light border-secondary"
-                               placeholder="Ej: Diamante, Global Elite" />
+                               placeholder="Ej: Diamante, Global Elite, Inmortal 3" />
                     </div>
-                </div>
 
-                <div class="mb-4">
-                    <div class="form-check form-switch">
-                        <input type="checkbox" id="activo" th:field="*{activo}"
-                               class="form-check-input" />
-                        <label for="activo" class="form-check-label">Activo</label>
+                    <!-- Activo -->
+                    <div class="col-md-6 d-flex align-items-end pb-1">
+                        <div class="form-check form-switch">
+                            <input type="checkbox" id="activo" th:field="*{activo}"
+                                   class="form-check-input" />
+                            <label for="activo" class="form-check-label">Jugador Activo</label>
+                        </div>
                     </div>
-                </div>
 
-                <div class="d-flex gap-2">
+                </div><!-- /row -->
+
+                <div class="d-flex gap-2 mt-4">
                     <button type="submit" class="btn btn-accent">
                         <i class="bi bi-save me-1"></i>Guardar
                     </button>
@@ -82,5 +110,57 @@
         </div>
     </div>
 </div>
+
+<script th:inline="javascript">
+    // Roles guardados en el jugador (para modo edición)
+    const currentRol = /*[[${player.rol}]]*/ '';
+
+    function onGameChange(select) {
+        const opt  = select.options[select.selectedIndex];
+        const roles = opt.dataset.roles ? opt.dataset.roles.split(',') : [];
+
+        document.getElementById('juegoPrincipalNombre').value = opt.value;
+        document.getElementById('juegoPrincipalId').value     = opt.dataset.id || '';
+
+        populateRoles(roles, currentRol);
+    }
+
+    function populateRoles(roles, selectedRol) {
+        const rolSelect = document.getElementById('rolSelect');
+        rolSelect.innerHTML = '<option value="">— Sin rol —</option>';
+        roles.forEach(function(r) {
+            const trimmed = r.trim();
+            if (!trimmed) return;
+            const opt = document.createElement('option');
+            opt.value = trimmed;
+            opt.textContent = trimmed;
+            if (trimmed === selectedRol) opt.selected = true;
+            rolSelect.appendChild(opt);
+        });
+        // Si el rol actual no está en la lista, igual lo mostramos
+        if (selectedRol && !roles.some(r => r.trim() === selectedRol)) {
+            const opt = document.createElement('option');
+            opt.value = selectedRol;
+            opt.textContent = selectedRol + ' (actual)';
+            opt.selected = true;
+            rolSelect.appendChild(opt);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Si hay un juego guardado en el jugador (modo edición), pre-seleccionarlo
+        const juegoPrincipal = /*[[${player.juegoPrincipal}]]*/ null;
+        if (juegoPrincipal && juegoPrincipal['nombre']) {
+            const gameSelect = document.getElementById('gameSelect');
+            for (let i = 0; i < gameSelect.options.length; i++) {
+                if (gameSelect.options[i].value === juegoPrincipal['nombre']) {
+                    gameSelect.selectedIndex = i;
+                    onGameChange(gameSelect);
+                    break;
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>

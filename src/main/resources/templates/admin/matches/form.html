@@ -21,46 +21,91 @@
                 <input type="hidden" th:field="*{id}"/>
 
                 <div class="row g-3">
+
+                    <!-- Torneo (dropdown desde BD) -->
                     <div class="col-md-6">
-                        <label class="form-label">Torneo</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{torneoNombre}" required/>
+                        <label class="form-label">Torneo <span class="text-danger">*</span></label>
+                        <select id="torneoSelect" class="form-select bg-dark text-light border-secondary"
+                                onchange="autoFillTorneoFields(this)" required>
+                            <option value="">— Seleccionar torneo —</option>
+                            <option th:each="t : ${tournaments}"
+                                    th:value="${t.nombre}"
+                                    th:text="${t.nombre} + ' (' + ${t.estado} + ')'"
+                                    th:attr="data-juego=${t.juego},
+                                             data-id=${t.id}"
+                                    th:selected="${match.torneoNombre != null and match.torneoNombre == t.nombre}">
+                            </option>
+                        </select>
+                        <input type="hidden" id="torneoNombreHidden" th:field="*{torneoNombre}"/>
+                        <input type="hidden" id="torneoIdHidden" th:field="*{torneoId}"/>
                     </div>
 
+                    <!-- Juego (dropdown desde BD) -->
                     <div class="col-md-6">
-                        <label class="form-label">Juego</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{juego}"/>
+                        <label class="form-label">Juego <span class="text-danger">*</span></label>
+                        <select id="gameSelect" class="form-select bg-dark text-light border-secondary"
+                                onchange="autoFillGameFields(this)" required>
+                            <option value="">— Seleccionar juego —</option>
+                            <option th:each="game : ${games}"
+                                    th:value="${game.nombre}"
+                                    th:text="${game.nombre} + ' (' + ${game.categoria} + ')'"
+                                    th:attr="data-id=${game.id}"
+                                    th:selected="${match.juego != null and match.juego == game.nombre}">
+                            </option>
+                        </select>
+                        <input type="hidden" id="juegoHidden" th:field="*{juego}"/>
                     </div>
 
+                    <!-- Ronda -->
                     <div class="col-md-4">
                         <label class="form-label">Ronda</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{ronda}"/>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label">Formato</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{formato}"/>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label">Estado</label>
-                        <select class="form-select bg-dark text-light border-secondary" th:field="*{estado}">
-                            <option value="">Seleccionar...</option>
-                            <option value="programado">Programado</option>
-                            <option value="en_curso">En Curso</option>
-                            <option value="finalizado">Finalizado</option>
+                        <select class="form-select bg-dark text-light border-secondary" th:field="*{ronda}">
+                            <option value="">— Seleccionar —</option>
+                            <option value="cuartos_de_final">Cuartos de Final</option>
+                            <option value="semifinal">Semifinal</option>
+                            <option value="final">Final</option>
+                            <option value="gran_final">Gran Final</option>
+                            <option value="fase_de_grupos">Fase de Grupos</option>
+                            <option value="eliminatoria">Eliminatoria</option>
                         </select>
                     </div>
 
-                    <div class="col-md-12">
-                        <label class="form-label">Stream URL</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                               th:field="*{streamUrl}" placeholder="https://..."/>
+                    <!-- Formato -->
+                    <div class="col-md-4">
+                        <label class="form-label">Formato</label>
+                        <select class="form-select bg-dark text-light border-secondary" th:field="*{formato}">
+                            <option value="">— Seleccionar —</option>
+                            <option value="bo1">BO1 (Mejor de 1)</option>
+                            <option value="bo3">BO3 (Mejor de 3)</option>
+                            <option value="bo5">BO5 (Mejor de 5)</option>
+                        </select>
                     </div>
-                </div>
+
+                    <!-- Estado -->
+                    <div class="col-md-4">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select bg-dark text-light border-secondary" th:field="*{estado}">
+                            <option value="">— Seleccionar —</option>
+                            <option value="programado">Programado</option>
+                            <option value="en_curso">En Curso</option>
+                            <option value="finalizado">Finalizado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+
+                    <!-- Stream URL -->
+                    <div class="col-12">
+                        <label class="form-label">Stream URL</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-secondary">
+                                <i class="bi bi-camera-video"></i>
+                            </span>
+                            <input type="text" class="form-control bg-dark text-light border-secondary"
+                                   th:field="*{streamUrl}" placeholder="https://twitch.tv/..."/>
+                        </div>
+                    </div>
+
+                </div><!-- /row -->
 
                 <div class="mt-4 d-flex gap-2">
                     <button type="submit" class="btn btn-accent">
@@ -75,5 +120,48 @@
     </div>
 
 </div>
+
+<script th:inline="javascript">
+    function autoFillTorneoFields(select) {
+        const opt = select.options[select.selectedIndex];
+        document.getElementById('torneoNombreHidden').value = opt.value;
+        document.getElementById('torneoIdHidden').value     = opt.dataset.id || '';
+
+        // Si el juego aún no está seleccionado, auto-rellenar desde el torneo
+        const juegoHidden = document.getElementById('juegoHidden');
+        if (!juegoHidden.value && opt.dataset.juego) {
+            const gameSelect = document.getElementById('gameSelect');
+            for (let i = 0; i < gameSelect.options.length; i++) {
+                if (gameSelect.options[i].value === opt.dataset.juego) {
+                    gameSelect.selectedIndex = i;
+                    juegoHidden.value = opt.dataset.juego;
+                    break;
+                }
+            }
+        }
+    }
+
+    function autoFillGameFields(select) {
+        document.getElementById('juegoHidden').value = select.options[select.selectedIndex].value;
+    }
+
+    // Al cargar en modo EDICIÓN, sincronizar selects con valores guardados
+    document.addEventListener('DOMContentLoaded', function () {
+        syncSelect('torneoSelect',  'torneoNombreHidden');
+        syncSelect('gameSelect',    'juegoHidden');
+    });
+
+    function syncSelect(selectId, hiddenId) {
+        const hidden = document.getElementById(hiddenId);
+        const select = document.getElementById(selectId);
+        if (!hidden || !select || !hidden.value) return;
+        for (let i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === hidden.value) {
+                select.selectedIndex = i;
+                break;
+            }
+        }
+    }
+</script>
 </body>
 </html>
