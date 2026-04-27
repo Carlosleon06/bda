@@ -16,6 +16,8 @@ public interface PlayerRepository extends MongoRepository<Player, String> {
 
     List<Player> findByActivo(boolean activo);
 
+    List<Player> findByGamertagContainingIgnoreCase(String gamertag);
+
     @Query("{ 'juego_principal.game_id': ObjectId(?0) }")
     List<Player> findByJuegoPrincipalGameId(String gameId);
 }

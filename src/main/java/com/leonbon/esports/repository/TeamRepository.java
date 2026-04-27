@@ -16,6 +16,8 @@ public interface TeamRepository extends MongoRepository<Team, String> {
 
     List<Team> findByActivo(boolean activo);
 
+    List<Team> findByNombreContainingIgnoreCase(String nombre);
+
     @Query("{ 'juegos_activos.game_id': ObjectId(?0) }")
     List<Team> findByJuegosActivosGameId(String gameId);
 }

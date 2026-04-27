@@ -46,6 +46,13 @@ public class TeamService {
         return teamRepository.findByActivo(activo);
     }
 
+    public List<Team> searchByNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            return List.of();
+        }
+        return teamRepository.findByNombreContainingIgnoreCase(nombre.trim());
+    }
+
     public List<Team> findByGameId(String gameId) {
         return teamRepository.findByJuegosActivosGameId(gameId);
     }

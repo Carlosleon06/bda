@@ -51,22 +51,17 @@
                 <div class="card-header"><i class="bi bi-graph-up"></i> Estad&iacute;sticas del Equipo</div>
                 <div class="card-body">
                     <div th:if="${team.estadisticasEquipo != null}">
-                        <dl class="row mb-0">
-                            <dt class="col-sm-6">Partidas Jugadas</dt>
-                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['partidas_jugadas']}"></dd>
-
-                            <dt class="col-sm-6">Victorias</dt>
-                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['victorias']}"></dd>
-
-                            <dt class="col-sm-6">Derrotas</dt>
-                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['derrotas']}"></dd>
-
-                            <dt class="col-sm-6">Winrate</dt>
-                            <dd class="col-sm-6"><span th:text="${team.estadisticasEquipo['winrate']}"></span>%</dd>
-
-                            <dt class="col-sm-6">Torneos Ganados</dt>
-                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['torneos_ganados']}"></dd>
-                        </dl>
+                        <div class="row g-3">
+                            <div class="col-6"
+                                 th:each="entry : ${team.estadisticasEquipo.entrySet()}"
+                                 th:if="${entry.value != null}">
+                                <div class="stat-tile h-100">
+                                    <div class="stat-tile-label"
+                                         th:text="${#strings.capitalize(#strings.replace(entry.key, '_', ' '))}"></div>
+                                    <div class="stat-tile-value" th:text="${entry.value}"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <p th:if="${team.estadisticasEquipo == null}" class="text-secondary mb-0">Sin estad&iacute;sticas disponibles</p>
                 </div>

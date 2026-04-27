@@ -42,7 +42,8 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/", "/login", "/register", "/search", "/api/search",
+                        "/css/**", "/js/**", "/images/**").permitAll()
                 .requestMatchers("/games/**", "/tournaments", "/tournaments/{id}",
                         "/matches", "/matches/{id}", "/rankings", "/rankings/**",
                         "/players", "/players/{id}", "/teams", "/teams/{id}").permitAll()

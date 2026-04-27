@@ -40,7 +40,24 @@
                 <li class="nav-item">
                     <a class="nav-link" th:href="@{/rankings}"><i class="bi bi-bar-chart-line"></i> Rankings</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/players}"><i class="bi bi-people"></i> Jugadores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/teams}"><i class="bi bi-person-badge"></i> Equipos</a>
+                </li>
             </ul>
+
+            <form th:action="@{/search}" method="get" class="d-flex mx-lg-3 my-2 my-lg-0" role="search">
+                <input class="form-control form-control-sm bg-dark text-white border-secondary"
+                       type="search"
+                       name="q"
+                       placeholder="Buscar jugador/equipo..."
+                       aria-label="Buscar">
+                <button class="btn btn-sm btn-outline-info ms-2" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
 
             <ul class="navbar-nav">
                 <!-- Authenticated user -->

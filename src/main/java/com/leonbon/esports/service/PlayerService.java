@@ -46,6 +46,13 @@ public class PlayerService {
         return playerRepository.findByActivo(activo);
     }
 
+    public List<Player> searchByGamertag(String gamertag) {
+        if (gamertag == null || gamertag.isBlank()) {
+            return List.of();
+        }
+        return playerRepository.findByGamertagContainingIgnoreCase(gamertag.trim());
+    }
+
     public List<Player> findByGameId(String gameId) {
         return playerRepository.findByJuegoPrincipalGameId(gameId);
     }

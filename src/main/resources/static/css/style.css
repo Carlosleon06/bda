@@ -328,6 +328,51 @@ footer {
     margin-bottom: 1rem;
 }
 
+.game-stats-block {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    background: rgba(10, 20, 40, .45);
+    transition: border-color .2s ease;
+}
+
+.game-stats-block:hover {
+    border-color: rgba(0, 212, 255, .2);
+}
+
+.stat-tile {
+    padding: .8rem .9rem;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+    background: rgba(0, 0, 0, .2);
+    transition: all .2s ease;
+}
+
+.stat-tile:hover {
+    border-color: rgba(0, 212, 255, .25);
+    background: rgba(0, 212, 255, .04);
+    transform: translateY(-1px);
+}
+
+.stat-tile-label {
+    color: var(--text-muted);
+    font-size: .73rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: .3rem;
+    font-weight: 500;
+}
+
+.stat-tile-value {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-tile-value.text-success { color: #00c853 !important; }
+.stat-tile-value.text-danger  { color: #ff5252 !important; }
+
 /* ---- Scrollbar ---- */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-darkest); }

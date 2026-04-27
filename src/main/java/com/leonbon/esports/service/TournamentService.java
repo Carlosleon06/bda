@@ -41,6 +41,13 @@ public class TournamentService {
         return tournamentRepository.findByGameIdAndEstado(gameId, estado);
     }
 
+    public List<Tournament> searchByNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            return List.of();
+        }
+        return tournamentRepository.findByNombreContainingIgnoreCase(nombre.trim());
+    }
+
     public boolean enrollTeam(String tournamentId, String teamId, String teamName) {
         Optional<Tournament> opt = findById(tournamentId);
         if (opt.isEmpty()) return false;
