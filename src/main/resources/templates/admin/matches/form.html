@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}"
+      lang="es">
+<head>
+    <title>Formulario Partida - Admin</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <h1 class="text-white mb-4">
+        <i class="bi bi-lightning"></i>
+        <span th:if="${match.id == null}">Nueva Partida</span>
+        <span th:if="${match.id != null}">Editar Partida</span>
+    </h1>
+
+    <div class="card bg-dark text-light">
+        <div class="card-body">
+            <form th:action="@{/admin/matches/save}" th:object="${match}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Torneo</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{torneoNombre}" required/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Juego</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{juego}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Ronda</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{ronda}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Formato</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{formato}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select bg-dark text-light border-secondary" th:field="*{estado}">
+                            <option value="">Seleccionar...</option>
+                            <option value="programado">Programado</option>
+                            <option value="en_curso">En Curso</option>
+                            <option value="finalizado">Finalizado</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Stream URL</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{streamUrl}" placeholder="https://..."/>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-accent">
+                        <i class="bi bi-check-lg"></i> Guardar
+                    </button>
+                    <a th:href="@{/admin/matches}" class="btn btn-outline-light">
+                        <i class="bi bi-x-lg"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

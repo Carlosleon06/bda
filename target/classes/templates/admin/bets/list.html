@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}"
+      lang="es">
+<head>
+    <title>Gestion de Apuestas</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white mb-0"><i class="bi bi-cash-stack me-2 text-neon"></i>Gesti&oacute;n de Apuestas</h2>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-1"></i> <span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="card bg-dark border-secondary mb-4">
+        <div class="card-body py-2">
+            <form th:action="@{/admin/bets}" method="get" class="row g-2 align-items-center">
+                <div class="col-auto">
+                    <label class="text-light fw-semibold" for="estadoFilter">
+                        <i class="bi bi-funnel me-1"></i>Estado:
+                    </label>
+                </div>
+                <div class="col-auto">
+                    <select id="estadoFilter" name="estado" class="form-select form-select-sm bg-dark text-light border-secondary"
+                            onchange="this.form.submit()">
+                        <option value="">Todos</option>
+                        <option value="pendiente" th:selected="${selectedEstado == 'pendiente'}">Pendiente</option>
+                        <option value="activa" th:selected="${selectedEstado == 'activa'}">Activa</option>
+                        <option value="ganada" th:selected="${selectedEstado == 'ganada'}">Ganada</option>
+                        <option value="perdida" th:selected="${selectedEstado == 'perdida'}">Perdida</option>
+                        <option value="cancelada" th:selected="${selectedEstado == 'cancelada'}">Cancelada</option>
+                    </select>
+                </div>
+                <div class="col-auto" th:if="${selectedEstado != null and selectedEstado != ''}">
+                    <a th:href="@{/admin/bets}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-x-circle me-1"></i>Limpiar filtro
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive" th:if="${bets != null and !bets.isEmpty()}">
+        <table class="table table-dark table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>Username</th>
+                <th>Juego</th>
+                <th>Partida</th>
+                <th>Monedas Apostadas</th>
+                <th>Cuota</th>
+                <th>Ganancia Potencial</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bet : ${bets}">
+                <td th:text="${bet.username}"></td>
+                <td th:text="${bet.juego}"></td>
+                <td th:text="${bet.descripcionPartida}"></td>
+                <td th:text="${bet.monedasApostadas}"></td>
+                <td th:text="${bet.cuota}"></td>
+                <td th:text="${bet.gananciaPotencial}"></td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${bet.estado == 'pendiente'} ? 'bg-warning text-dark' :
+                                          (${bet.estado == 'activa'} ? 'bg-info text-dark' :
+                                          (${bet.estado == 'ganada'} ? 'bg-success' :
+                                          (${bet.estado == 'perdida'} ? 'bg-danger' : 'bg-secondary')))"
+                          th:text="${bet.estado}"></span>
+                </td>
+                <td>
+                    <!-- Pendiente: Approve + Cancel -->
+                    <div th:if="${bet.estado == 'pendiente'}" class="d-flex gap-1 flex-wrap">
+                        <form th:action="@{/admin/bets/{id}/approve(id=${bet.id})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success" title="Aprobar">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                        </form>
+                        <form th:action="@{/admin/bets/{id}/cancel(id=${bet.id})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Cancelar">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Activa: Settle (Ganada / Perdida) + Cancel -->
+                    <div th:if="${bet.estado == 'activa'}" class="d-flex gap-1 flex-wrap">
+                        <form th:action="@{/admin/bets/{id}/settle(id=${bet.id})}" method="post" class="d-inline">
+                            <input type="hidden" name="resultado" value="ganada"/>
+                            <button type="submit" class="btn btn-sm btn-outline-success" title="Marcar Ganada">
+                                <i class="bi bi-trophy"></i> Ganada
+                            </button>
+                        </form>
+                        <form th:action="@{/admin/bets/{id}/settle(id=${bet.id})}" method="post" class="d-inline">
+                            <input type="hidden" name="resultado" value="perdida"/>
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Marcar Perdida">
+                                <i class="bi bi-dash-circle"></i> Perdida
+                            </button>
+                        </form>
+                        <form th:action="@{/admin/bets/{id}/cancel(id=${bet.id})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" title="Cancelar">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Other states: View -->
+                    <div th:if="${bet.estado != 'pendiente' and bet.estado != 'activa'}">
+                        <a th:href="@{/admin/bets/{id}(id=${bet.id})}" class="btn btn-sm btn-outline-info">
+                            <i class="bi bi-eye"></i> Ver
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty state -->
+    <div th:if="${bets == null or bets.isEmpty()}" class="text-center py-5">
+        <i class="bi bi-inbox display-4 text-secondary"></i>
+        <p class="text-secondary mt-3">No se encontraron apuestas.</p>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title>Gestion de Jugadores</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-accent mb-0">
+            <i class="bi bi-people me-2"></i>Gestion de Jugadores
+        </h2>
+        <a th:href="@{/admin/players/new}" class="btn btn-accent">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo Jugador
+        </a>
+    </div>
+
+    <div class="card bg-dark border-secondary">
+        <div class="card-body p-0">
+            <div th:if="${#lists.isEmpty(players)}" class="text-center text-muted py-5">
+                <i class="bi bi-inbox display-4 d-block mb-3"></i>
+                <p class="mb-0">No hay jugadores registrados.</p>
+                <a th:href="@{/admin/players/new}" class="btn btn-accent btn-sm mt-3">
+                    <i class="bi bi-plus-lg me-1"></i>Agregar primer jugador
+                </a>
+            </div>
+
+            <table th:if="${!#lists.isEmpty(players)}"
+                   class="table table-dark table-striped table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Gamertag</th>
+                    <th>Rol</th>
+                    <th>Pais</th>
+                    <th>Rango</th>
+                    <th>Activo</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="player : ${players}">
+                    <td th:text="${player.gamertag}"></td>
+                    <td th:text="${player.rol}"></td>
+                    <td th:text="${player.pais}"></td>
+                    <td>
+                        <span class="badge bg-info" th:text="${player.rangoActual}"></span>
+                    </td>
+                    <td>
+                        <span th:if="${player.activo}" class="badge bg-success">Activo</span>
+                        <span th:unless="${player.activo}" class="badge bg-secondary">Inactivo</span>
+                    </td>
+                    <td class="text-end">
+                        <a th:href="@{/admin/players/{id}/edit(id=${player.id})}"
+                           class="btn btn-outline-warning btn-sm me-1">
+                            <i class="bi bi-pencil me-1"></i>Editar
+                        </a>
+                        <a th:href="@{/admin/players/{id}/delete(id=${player.id})}"
+                           class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('¿Estas seguro de eliminar este jugador?')">
+                            <i class="bi bi-trash me-1"></i>Eliminar
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

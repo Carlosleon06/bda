@@ -1,0 +1,1227 @@
+{
+  "database": "esports_leon_bon",
+  "collections": {
+
+    "games": {
+      "descripcion": "Catálogo de juegos soportados. Define el género, las estadísticas que se rastrean por jugador y por equipo, y la terminología propia del juego (mapas, innings, rondas, etc.)",
+      "ejemplo_documento_shooter": {
+        "_id": "ObjectId('...')",
+        "nombre": "Valorant",
+        "categoria": "Shooter",
+        "sub_genero": "FPS Táctico",
+        "desarrollador": "Riot Games",
+        "plataformas": ["PC"],
+        "icono_url": "/games/valorant.png",
+        "jugadores_por_equipo": 5,
+        "terminologia": {
+          "subdivision_partida": "mapa",
+          "puntaje_nombre": "rondas",
+          "seleccion_personaje": "agente"
+        },
+        "tiene_veto_mapas": true,
+        "mapas_disponibles": ["Ascent", "Bind", "Haven", "Split", "Icebox", "Breeze", "Lotus", "Sunset", "Abyss"],
+        "roles_disponibles": ["Duelista", "Controlador", "Centinela", "Iniciador"],
+        "stats_jugador_definidas": [
+          { "clave": "kills", "nombre": "Eliminaciones", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "muertes", "nombre": "Muertes", "tipo": "int", "categoria": "general" },
+          { "clave": "asistencias", "nombre": "Asistencias", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "kda", "nombre": "KDA", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "headshot_porcentaje", "nombre": "% Headshot", "tipo": "float", "categoria": "ofensiva" },
+          { "clave": "damage_promedio", "nombre": "Daño Promedio por Ronda", "tipo": "float", "categoria": "ofensiva" },
+          { "clave": "first_kills", "nombre": "Primeras Eliminaciones", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "first_deaths", "nombre": "Primeras Muertes", "tipo": "int", "categoria": "general" },
+          { "clave": "clutches_ganados", "nombre": "Clutches Ganados", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "plantas_spike", "nombre": "Plantas de Spike", "tipo": "int", "categoria": "objetivo" },
+          { "clave": "desactivaciones_spike", "nombre": "Desactivaciones de Spike", "tipo": "int", "categoria": "objetivo" }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "rondas_ganadas", "nombre": "Rondas Ganadas", "tipo": "int" },
+          { "clave": "rondas_perdidas", "nombre": "Rondas Perdidas", "tipo": "int" },
+          { "clave": "pistol_rounds_ganados", "nombre": "Pistol Rounds Ganados", "tipo": "int" }
+        ],
+        "activo": true
+      },
+      "ejemplo_documento_deportes": {
+        "_id": "ObjectId('...')",
+        "nombre": "MLB The Show 25",
+        "categoria": "Deportes",
+        "sub_genero": "Béisbol",
+        "desarrollador": "San Diego Studio",
+        "plataformas": ["PS5", "Xbox Series X", "PC"],
+        "icono_url": "/games/mlbtheshow25.png",
+        "jugadores_por_equipo": 1,
+        "terminologia": {
+          "subdivision_partida": "inning",
+          "puntaje_nombre": "carreras",
+          "seleccion_personaje": null
+        },
+        "tiene_veto_mapas": false,
+        "mapas_disponibles": [],
+        "roles_disponibles": ["Pitcher", "Bateador", "Fielder"],
+        "stats_jugador_definidas": [
+          { "clave": "carreras", "nombre": "Carreras", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "hits", "nombre": "Hits", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "home_runs", "nombre": "Home Runs", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "rbi", "nombre": "Carreras Impulsadas", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "bases_robadas", "nombre": "Bases Robadas", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "promedio_bateo", "nombre": "Promedio de Bateo", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "ponches_bateador", "nombre": "Ponches (como Bateador)", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "innings_lanzados", "nombre": "Innings Lanzados", "tipo": "float", "categoria": "pitcheo" },
+          { "clave": "ponches_pitcher", "nombre": "Ponches (como Pitcher)", "tipo": "int", "categoria": "pitcheo" },
+          { "clave": "carreras_permitidas", "nombre": "Carreras Permitidas", "tipo": "int", "categoria": "pitcheo" },
+          { "clave": "era", "nombre": "ERA", "tipo": "float", "categoria": "pitcheo", "es_calculado": true },
+          { "clave": "errores_defensivos", "nombre": "Errores Defensivos", "tipo": "int", "categoria": "defensiva" }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "carreras_anotadas", "nombre": "Carreras Anotadas", "tipo": "int" },
+          { "clave": "carreras_permitidas", "nombre": "Carreras Permitidas", "tipo": "int" },
+          { "clave": "hits_equipo", "nombre": "Hits del Equipo", "tipo": "int" },
+          { "clave": "errores_equipo", "nombre": "Errores del Equipo", "tipo": "int" }
+        ],
+        "activo": true
+      },
+      "ejemplo_documento_moba": {
+        "_id": "ObjectId('...')",
+        "nombre": "League of Legends",
+        "categoria": "MOBA",
+        "sub_genero": "MOBA Clásico",
+        "desarrollador": "Riot Games",
+        "plataformas": ["PC"],
+        "icono_url": "/games/lol.png",
+        "jugadores_por_equipo": 5,
+        "terminologia": {
+          "subdivision_partida": "juego",
+          "puntaje_nombre": "nexos_destruidos",
+          "seleccion_personaje": "campeon"
+        },
+        "tiene_veto_mapas": false,
+        "mapas_disponibles": ["Summoner's Rift"],
+        "roles_disponibles": ["Top", "Jungla", "Mid", "ADC", "Soporte"],
+        "stats_jugador_definidas": [
+          { "clave": "kills", "nombre": "Eliminaciones", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "muertes", "nombre": "Muertes", "tipo": "int", "categoria": "general" },
+          { "clave": "asistencias", "nombre": "Asistencias", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "kda", "nombre": "KDA", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "cs_totales", "nombre": "Minions Eliminados (CS)", "tipo": "int", "categoria": "farmeo" },
+          { "clave": "cs_por_minuto", "nombre": "CS por Minuto", "tipo": "float", "categoria": "farmeo", "es_calculado": true },
+          { "clave": "oro_total", "nombre": "Oro Total", "tipo": "int", "categoria": "economia" },
+          { "clave": "oro_por_minuto", "nombre": "Oro por Minuto", "tipo": "float", "categoria": "economia", "es_calculado": true },
+          { "clave": "damage_total", "nombre": "Daño Total a Campeones", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "damage_recibido", "nombre": "Daño Recibido", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "vision_score", "nombre": "Puntaje de Visión", "tipo": "int", "categoria": "utilidad" },
+          { "clave": "wards_colocados", "nombre": "Wards Colocados", "tipo": "int", "categoria": "utilidad" },
+          { "clave": "torretas_destruidas", "nombre": "Torretas Destruidas", "tipo": "int", "categoria": "objetivo" }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "dragones", "nombre": "Dragones Eliminados", "tipo": "int" },
+          { "clave": "barones", "nombre": "Barones Eliminados", "tipo": "int" },
+          { "clave": "heraldos", "nombre": "Heraldos Eliminados", "tipo": "int" },
+          { "clave": "torretas_destruidas", "nombre": "Torretas Destruidas", "tipo": "int" },
+          { "clave": "first_blood", "nombre": "Primera Sangre", "tipo": "bool" }
+        ],
+        "activo": true
+      },
+      "ejemplo_documento_futbol_americano": {
+        "_id": "ObjectId('...')",
+        "nombre": "Madden NFL 25",
+        "categoria": "Deportes",
+        "sub_genero": "Fútbol Americano",
+        "desarrollador": "EA Tiburon",
+        "plataformas": ["PS5", "Xbox Series X", "PC"],
+        "icono_url": "/games/madden25.png",
+        "jugadores_por_equipo": 1,
+        "terminologia": {
+          "subdivision_partida": "cuarto",
+          "puntaje_nombre": "puntos",
+          "seleccion_personaje": null
+        },
+        "tiene_veto_mapas": false,
+        "mapas_disponibles": [],
+        "roles_disponibles": [],
+        "stats_jugador_definidas": [
+          { "clave": "touchdowns_anotados", "nombre": "Touchdowns Anotados", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "yardas_pase", "nombre": "Yardas por Pase", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "yardas_carrera", "nombre": "Yardas por Carrera", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "pases_completos", "nombre": "Pases Completos", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "pases_intentados", "nombre": "Pases Intentados", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "porcentaje_pase", "nombre": "% de Pase Completo", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "intercepciones_lanzadas", "nombre": "Intercepciones Lanzadas", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "fumbles", "nombre": "Fumbles", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "sacks_realizados", "nombre": "Sacks Realizados", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "intercepciones_defensivas", "nombre": "Intercepciones Defensivas", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "tackles", "nombre": "Tackles", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "field_goals", "nombre": "Field Goals", "tipo": "int", "categoria": "equipos_especiales" },
+          { "clave": "punts", "nombre": "Punts", "tipo": "int", "categoria": "equipos_especiales" }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "puntos_anotados", "nombre": "Puntos Anotados", "tipo": "int" },
+          { "clave": "puntos_permitidos", "nombre": "Puntos Permitidos", "tipo": "int" },
+          { "clave": "yardas_totales_ofensiva", "nombre": "Yardas Totales (Ofensiva)", "tipo": "int" },
+          { "clave": "turnovers", "nombre": "Turnovers", "tipo": "int" },
+          { "clave": "tiempo_posesion", "nombre": "Tiempo de Posesión (min)", "tipo": "float" }
+        ],
+        "activo": true
+      },
+      "ejemplo_documento_futbol": {
+        "_id": "ObjectId('...')",
+        "nombre": "EA FC 25",
+        "categoria": "Deportes",
+        "sub_genero": "Fútbol",
+        "desarrollador": "EA Vancouver",
+        "plataformas": ["PS5", "Xbox Series X", "PC"],
+        "icono_url": "/games/eafc25.png",
+        "jugadores_por_equipo": 1,
+        "terminologia": {
+          "subdivision_partida": "tiempo",
+          "puntaje_nombre": "goles",
+          "seleccion_personaje": null
+        },
+        "tiene_veto_mapas": false,
+        "mapas_disponibles": [],
+        "roles_disponibles": [],
+        "stats_jugador_definidas": [
+          { "clave": "goles", "nombre": "Goles", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "asistencias", "nombre": "Asistencias", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "tiros_a_puerta", "nombre": "Tiros a Puerta", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "tiros_totales", "nombre": "Tiros Totales", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "posesion_porcentaje", "nombre": "% Posesión", "tipo": "float", "categoria": "general" },
+          { "clave": "pases_completados", "nombre": "Pases Completados", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "precision_pases", "nombre": "% Precisión de Pases", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "tackles", "nombre": "Tackles", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "intercepciones", "nombre": "Intercepciones", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "faltas_cometidas", "nombre": "Faltas Cometidas", "tipo": "int", "categoria": "general" },
+          { "clave": "tarjetas_amarillas", "nombre": "Tarjetas Amarillas", "tipo": "int", "categoria": "general" },
+          { "clave": "tarjetas_rojas", "nombre": "Tarjetas Rojas", "tipo": "int", "categoria": "general" },
+          { "clave": "atajadas", "nombre": "Atajadas (Portero)", "tipo": "int", "categoria": "defensiva" },
+          { "clave": "corners", "nombre": "Corners", "tipo": "int", "categoria": "ofensiva" }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "goles_anotados", "nombre": "Goles Anotados", "tipo": "int" },
+          { "clave": "goles_recibidos", "nombre": "Goles Recibidos", "tipo": "int" },
+          { "clave": "posesion_promedio", "nombre": "% Posesión Promedio", "tipo": "float" },
+          { "clave": "tiros_a_puerta_equipo", "nombre": "Tiros a Puerta", "tipo": "int" }
+        ],
+        "activo": true
+      },
+      "ejemplo_documento_battle_royale_fortnite": {
+        "_id": "ObjectId('...')",
+        "nombre": "Fortnite",
+        "categoria": "Shooter",
+        "sub_genero": "Battle Royale",
+        "desarrollador": "Epic Games",
+        "plataformas": ["PC", "PS5", "Xbox Series X", "Nintendo Switch", "Mobile"],
+        "icono_url": "/games/fortnite.png",
+        "jugadores_por_equipo": 4,
+        "terminologia": {
+          "subdivision_partida": "partida",
+          "puntaje_nombre": "posicion",
+          "seleccion_personaje": null
+        },
+        "tiene_veto_mapas": false,
+        "mapas_disponibles": [],
+        "roles_disponibles": [],
+        "stats_jugador_definidas": [
+          { "clave": "kills", "nombre": "Eliminaciones", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "partidas_normales", "nombre": "Partidas Jugadas (Normal)", "tipo": "int", "categoria": "general" },
+          { "clave": "partidas_competitivas", "nombre": "Partidas Jugadas (Competitivo)", "tipo": "int", "categoria": "general" },
+          { "clave": "victorias_normales", "nombre": "Victorias (Normal)", "tipo": "int", "categoria": "general" },
+          { "clave": "victorias_competitivas", "nombre": "Victorias (Competitivo)", "tipo": "int", "categoria": "general" },
+          { "clave": "kd", "nombre": "K/D Ratio", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "top5", "nombre": "Veces en Top 5", "tipo": "int", "categoria": "general" },
+          { "clave": "top10", "nombre": "Veces en Top 10", "tipo": "int", "categoria": "general" },
+          { "clave": "promedio_posicion", "nombre": "Promedio de Posición", "tipo": "float", "categoria": "general", "es_calculado": true },
+          { "clave": "tiempo_supervivencia_promedio", "nombre": "Tiempo Promedio Supervivencia (min)", "tipo": "float", "categoria": "general", "es_calculado": true }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "kills_equipo", "nombre": "Eliminaciones del Equipo", "tipo": "int" },
+          { "clave": "posicion_final", "nombre": "Posición Final", "tipo": "int" },
+          { "clave": "jugadores_vivos_al_final", "nombre": "Jugadores Vivos al Final", "tipo": "int" }
+        ],
+        "activo": true
+      },
+      "ejemplo_documento_battle_royale_apex": {
+        "_id": "ObjectId('...')",
+        "nombre": "Apex Legends",
+        "categoria": "Shooter",
+        "sub_genero": "Battle Royale",
+        "desarrollador": "Respawn Entertainment",
+        "plataformas": ["PC", "PS5", "Xbox Series X"],
+        "icono_url": "/games/apex.png",
+        "jugadores_por_equipo": 3,
+        "terminologia": {
+          "subdivision_partida": "partida",
+          "puntaje_nombre": "posicion",
+          "seleccion_personaje": "leyenda"
+        },
+        "tiene_veto_mapas": false,
+        "mapas_disponibles": ["World's Edge", "Storm Point", "Broken Moon", "Kings Canyon"],
+        "roles_disponibles": ["Asalto", "Escaramuza", "Reconocimiento", "Controlador", "Soporte"],
+        "stats_jugador_definidas": [
+          { "clave": "kills", "nombre": "Eliminaciones", "tipo": "int", "categoria": "ofensiva" },
+          { "clave": "partidas_normales", "nombre": "Partidas Jugadas (Normal)", "tipo": "int", "categoria": "general" },
+          { "clave": "partidas_competitivas", "nombre": "Partidas Jugadas (Ranked)", "tipo": "int", "categoria": "general" },
+          { "clave": "victorias_normales", "nombre": "Victorias (Normal)", "tipo": "int", "categoria": "general" },
+          { "clave": "victorias_competitivas", "nombre": "Victorias (Ranked)", "tipo": "int", "categoria": "general" },
+          { "clave": "kd", "nombre": "K/D Ratio", "tipo": "float", "categoria": "ofensiva", "es_calculado": true },
+          { "clave": "top5", "nombre": "Veces en Top 5", "tipo": "int", "categoria": "general" },
+          { "clave": "top10", "nombre": "Veces en Top 10", "tipo": "int", "categoria": "general" },
+          { "clave": "promedio_posicion", "nombre": "Promedio de Posición", "tipo": "float", "categoria": "general", "es_calculado": true },
+          { "clave": "tiempo_supervivencia_promedio", "nombre": "Tiempo Promedio Supervivencia (min)", "tipo": "float", "categoria": "general", "es_calculado": true }
+        ],
+        "stats_equipo_definidas": [
+          { "clave": "kills_equipo", "nombre": "Eliminaciones del Equipo", "tipo": "int" },
+          { "clave": "posicion_final", "nombre": "Posición Final", "tipo": "int" },
+          { "clave": "jugadores_vivos_al_final", "nombre": "Jugadores Vivos al Final", "tipo": "int" }
+        ],
+        "activo": true
+      }
+    },
+
+    "players": {
+      "descripcion": "Colección de jugadores con perfil y estadísticas dinámicas según el juego",
+      "ejemplo_documento_shooter": {
+        "_id": "ObjectId('...')",
+        "gamertag": "ShadowKiller99",
+        "nombre_real": "Carlos Eduardo López",
+        "email": "shadow99@email.com",
+        "avatar_url": "/avatars/shadowkiller99.png",
+        "juego_principal": {
+          "game_id": "ObjectId('...')",
+          "nombre": "Valorant",
+          "categoria": "Shooter",
+          "sub_genero": "FPS Táctico"
+        },
+        "rol": "Duelista",
+        "pais": "México",
+        "rango_actual": "Inmortal 3",
+        "fecha_nacimiento": "2001-05-14",
+        "fecha_registro": "2024-03-10T08:00:00Z",
+        "equipo_actual": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Dragones MX",
+          "fecha_ingreso": "2024-06-01"
+        },
+        "historial_equipos": [
+          {
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Wolves Gaming",
+            "fecha_ingreso": "2023-01-15",
+            "fecha_salida": "2024-05-30",
+            "rol_en_equipo": "Entry Fragger"
+          }
+        ],
+        "estadisticas_por_juego": [
+          {
+            "game_id": "ObjectId('...')",
+            "juego": "Valorant",
+            "categoria": "Shooter",
+            "sub_genero": "FPS Táctico",
+            "partidas_jugadas": 300,
+            "partidas_ganadas": 185,
+            "winrate": 61.67,
+            "stats": {
+              "kills": 4200,
+              "muertes": 2700,
+              "asistencias": 1500,
+              "kda": 2.11,
+              "headshot_porcentaje": 34.7,
+              "damage_promedio": 172.4,
+              "first_kills": 320,
+              "first_deaths": 180,
+              "clutches_ganados": 45,
+              "plantas_spike": 88,
+              "desactivaciones_spike": 32
+            }
+          }
+        ],
+        "logros": [
+          {
+            "titulo": "MVP del Torneo",
+            "torneo_id": "ObjectId('...')",
+            "torneo_nombre": "Copa Nacional Valorant 2024",
+            "fecha": "2024-08-15"
+          }
+        ],
+        "redes_sociales": {
+          "twitch": "https://twitch.tv/shadowkiller99",
+          "twitter": "https://twitter.com/shadow99",
+          "discord": "ShadowKiller#1234"
+        },
+        "activo": true
+      },
+      "ejemplo_documento_beisbol": {
+        "_id": "ObjectId('...')",
+        "gamertag": "PitcherKing_MX",
+        "nombre_real": "Fernando Reyes",
+        "email": "pitcher_king@email.com",
+        "avatar_url": "/avatars/pitcherking.png",
+        "juego_principal": {
+          "game_id": "ObjectId('...')",
+          "nombre": "MLB The Show 25",
+          "categoria": "Deportes",
+          "sub_genero": "Béisbol"
+        },
+        "rol": "Pitcher",
+        "pais": "México",
+        "rango_actual": "World Series",
+        "fecha_nacimiento": "1999-11-03",
+        "fecha_registro": "2024-02-14T10:00:00Z",
+        "equipo_actual": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Diablos Rojos eSports",
+          "fecha_ingreso": "2024-03-01"
+        },
+        "historial_equipos": [],
+        "estadisticas_por_juego": [
+          {
+            "game_id": "ObjectId('...')",
+            "juego": "MLB The Show 25",
+            "categoria": "Deportes",
+            "sub_genero": "Béisbol",
+            "partidas_jugadas": 120,
+            "partidas_ganadas": 82,
+            "winrate": 68.33,
+            "stats": {
+              "carreras": 245,
+              "hits": 310,
+              "home_runs": 67,
+              "rbi": 198,
+              "bases_robadas": 34,
+              "promedio_bateo": 0.312,
+              "ponches_bateador": 89,
+              "innings_lanzados": 540.2,
+              "ponches_pitcher": 412,
+              "carreras_permitidas": 178,
+              "era": 2.96,
+              "errores_defensivos": 15
+            }
+          }
+        ],
+        "logros": [
+          {
+            "titulo": "Mejor Pitcher del Torneo",
+            "torneo_id": "ObjectId('...')",
+            "torneo_nombre": "Liga Nacional MLB The Show 2024",
+            "fecha": "2024-09-20"
+          }
+        ],
+        "redes_sociales": {
+          "twitch": "https://twitch.tv/pitcherking",
+          "youtube": "https://youtube.com/@pitcherking"
+        },
+        "activo": true
+      }
+    },
+
+    "teams": {
+      "descripcion": "Colección de equipos con roster, historial de torneos y trofeos",
+      "ejemplo_documento": {
+        "_id": "ObjectId('...')",
+        "nombre": "Dragones MX",
+        "tag": "DRG",
+        "logo_url": "/logos/dragones_mx.png",
+        "region": "LATAM Norte",
+        "pais_origen": "México",
+        "fecha_fundacion": "2023-06-15",
+        "descripcion": "Equipo competitivo mexicano de Valorant y CS2",
+        "juegos_activos": [
+          { "game_id": "ObjectId('...')", "nombre": "Valorant", "categoria": "Shooter", "sub_genero": "FPS Táctico" },
+          { "game_id": "ObjectId('...')", "nombre": "CS2", "categoria": "Shooter", "sub_genero": "FPS Táctico" }
+        ],
+        "capitan": {
+          "jugador_id": "ObjectId('...')",
+          "gamertag": "ShadowKiller99"
+        },
+        "coach": {
+          "nombre": "Roberto Méndez",
+          "alias": "CoachRob",
+          "fecha_ingreso": "2023-07-01"
+        },
+        "roster_actual": [
+          {
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "ShadowKiller99",
+            "rol": "Duelista",
+            "es_titular": true,
+            "fecha_ingreso": "2024-06-01"
+          },
+          {
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "PhantomAce",
+            "rol": "Controlador",
+            "es_titular": true,
+            "fecha_ingreso": "2023-06-15"
+          },
+          {
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "NightOwl",
+            "rol": "Centinela",
+            "es_titular": true,
+            "fecha_ingreso": "2023-06-15"
+          },
+          {
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "BlazeFury",
+            "rol": "Iniciador",
+            "es_titular": true,
+            "fecha_ingreso": "2023-08-20"
+          },
+          {
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "IceVenom",
+            "rol": "Iniciador",
+            "es_titular": true,
+            "fecha_ingreso": "2024-01-10"
+          },
+          {
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "StormBreaker",
+            "rol": "Duelista",
+            "es_titular": false,
+            "fecha_ingreso": "2024-03-01"
+          }
+        ],
+        "trofeos": [
+          {
+            "torneo_id": "ObjectId('...')",
+            "torneo_nombre": "Copa Nacional Valorant 2024",
+            "posicion": 1,
+            "premio_obtenido": 5000,
+            "fecha": "2024-08-15"
+          },
+          {
+            "torneo_id": "ObjectId('...')",
+            "torneo_nombre": "LATAM Open Series #3",
+            "posicion": 3,
+            "premio_obtenido": 1000,
+            "fecha": "2024-05-20"
+          }
+        ],
+        "historial_torneos": [
+          {
+            "torneo_id": "ObjectId('...')",
+            "torneo_nombre": "Copa Nacional Valorant 2024",
+            "juego": "Valorant",
+            "posicion_final": 1,
+            "partidas_ganadas": 7,
+            "partidas_perdidas": 1,
+            "fecha_inicio": "2024-08-01",
+            "fecha_fin": "2024-08-15"
+          }
+        ],
+        "estadisticas_equipo": {
+          "torneos_participados": 8,
+          "torneos_ganados": 1,
+          "partidas_totales": 62,
+          "partidas_ganadas": 41,
+          "partidas_perdidas": 21,
+          "winrate": 66.13
+        },
+        "redes_sociales": {
+          "twitter": "https://twitter.com/dragonesmx",
+          "instagram": "https://instagram.com/dragonesmx",
+          "web": "https://dragonesmx.gg"
+        },
+        "activo": true
+      }
+    },
+
+    "tournaments": {
+      "descripcion": "Colección de torneos con configuración, brackets embebidos, sponsors y streams. Referencia a games para saber qué estadísticas rastrear",
+      "ejemplo_documento": {
+        "_id": "ObjectId('...')",
+        "nombre": "Copa Nacional Valorant 2024",
+        "game_id": "ObjectId('...')",
+        "juego": "Valorant",
+        "categoria_juego": "Shooter",
+        "sub_genero_juego": "FPS Táctico",
+        "descripcion": "El torneo más importante de Valorant en México",
+        "organizador": {
+          "usuario_id": "ObjectId('...')",
+          "nombre": "ESports México Org"
+        },
+        "formato_torneo": "eliminacion_simple",
+        "formato_partidas": "BO3",
+        "max_equipos": 16,
+        "min_equipos": 8,
+        "estado": "finalizado",
+        "fechas": {
+          "inicio_inscripcion": "2024-07-01T00:00:00Z",
+          "cierre_inscripcion": "2024-07-25T23:59:59Z",
+          "inicio_competencia": "2024-08-01T10:00:00Z",
+          "fin_competencia": "2024-08-15T22:00:00Z"
+        },
+        "premio_total": 10000,
+        "moneda": "USD",
+        "distribucion_premios": [
+          { "posicion": 1, "premio": 5000, "porcentaje": 50 },
+          { "posicion": 2, "premio": 2500, "porcentaje": 25 },
+          { "posicion": 3, "premio": 1500, "porcentaje": 15 },
+          { "posicion": 4, "premio": 1000, "porcentaje": 10 }
+        ],
+        "reglas": {
+          "descripcion_general": "Torneo de eliminación simple, BO3 en todas las rondas excepto la final que será BO5",
+          "reglas_especificas": [
+            "Todos los jugadores deben tener rango Diamante o superior",
+            "Máximo 1 jugador extranjero por equipo",
+            "Uso de anti-cheat obligatorio",
+            "Cada equipo debe tener mínimo 5 jugadores titulares y 1 suplente"
+          ],
+          "formato_final": "BO5",
+          "mapa_veto": true
+        },
+        "requisitos_elegibilidad": {
+          "rango_minimo": "Diamante 1",
+          "edad_minima": 16,
+          "region_permitida": ["LATAM Norte", "LATAM Sur"],
+          "verificacion_identidad": true
+        },
+        "equipos_inscritos": [
+          {
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Dragones MX",
+            "seed": 1,
+            "fecha_inscripcion": "2024-07-05T14:30:00Z",
+            "estado_inscripcion": "confirmado"
+          },
+          {
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Titans eSports",
+            "seed": 2,
+            "fecha_inscripcion": "2024-07-08T09:15:00Z",
+            "estado_inscripcion": "confirmado"
+          },
+          {
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Wolves Gaming",
+            "seed": 3,
+            "fecha_inscripcion": "2024-07-10T11:00:00Z",
+            "estado_inscripcion": "confirmado"
+          },
+          {
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Phoenix Rising",
+            "seed": 4,
+            "fecha_inscripcion": "2024-07-12T16:45:00Z",
+            "estado_inscripcion": "confirmado"
+          }
+        ],
+        "bracket": {
+          "tipo": "eliminacion_simple",
+          "total_rondas": 4,
+          "rondas": [
+            {
+              "numero_ronda": 1,
+              "nombre": "Octavos de Final",
+              "partidas": [
+                {
+                  "partida_id": "ObjectId('...')",
+                  "numero_partida": 1,
+                  "equipo_local": { "equipo_id": "ObjectId('...')", "nombre": "Dragones MX", "seed": 1 },
+                  "equipo_visitante": { "equipo_id": "ObjectId('...')", "nombre": "Equipo 16", "seed": 16 },
+                  "ganador_id": "ObjectId('...')",
+                  "estado": "finalizado"
+                },
+                {
+                  "partida_id": "ObjectId('...')",
+                  "numero_partida": 2,
+                  "equipo_local": { "equipo_id": "ObjectId('...')", "nombre": "Titans eSports", "seed": 2 },
+                  "equipo_visitante": { "equipo_id": "ObjectId('...')", "nombre": "Equipo 15", "seed": 15 },
+                  "ganador_id": "ObjectId('...')",
+                  "estado": "finalizado"
+                }
+              ]
+            },
+            {
+              "numero_ronda": 2,
+              "nombre": "Cuartos de Final",
+              "partidas": [
+                {
+                  "partida_id": "ObjectId('...')",
+                  "numero_partida": 1,
+                  "equipo_local": { "equipo_id": "ObjectId('...')", "nombre": "Dragones MX" },
+                  "equipo_visitante": { "equipo_id": "ObjectId('...')", "nombre": "Wolves Gaming" },
+                  "ganador_id": "ObjectId('...')",
+                  "estado": "finalizado"
+                }
+              ]
+            },
+            {
+              "numero_ronda": 3,
+              "nombre": "Semifinal",
+              "partidas": []
+            },
+            {
+              "numero_ronda": 4,
+              "nombre": "Gran Final",
+              "partidas": []
+            }
+          ]
+        },
+        "clasificacion_final": [
+          { "posicion": 1, "equipo_id": "ObjectId('...')", "nombre": "Dragones MX", "premio": 5000 },
+          { "posicion": 2, "equipo_id": "ObjectId('...')", "nombre": "Titans eSports", "premio": 2500 },
+          { "posicion": 3, "equipo_id": "ObjectId('...')", "nombre": "Wolves Gaming", "premio": 1500 },
+          { "posicion": 4, "equipo_id": "ObjectId('...')", "nombre": "Phoenix Rising", "premio": 1000 }
+        ],
+        "sponsors": [
+          {
+            "nombre": "TechGaming MX",
+            "logo_url": "/sponsors/techgaming.png",
+            "tier": "principal",
+            "monto_patrocinio": 5000,
+            "web": "https://techgaming.mx"
+          },
+          {
+            "nombre": "EnergyDrink Pro",
+            "logo_url": "/sponsors/energypro.png",
+            "tier": "secundario",
+            "monto_patrocinio": 2000,
+            "web": "https://energypro.com"
+          }
+        ],
+        "streams": [
+          {
+            "plataforma": "Twitch",
+            "canal": "ESportsMexicoTV",
+            "url": "https://twitch.tv/esportsmexicotv",
+            "idioma": "Español",
+            "es_stream_principal": true
+          },
+          {
+            "plataforma": "YouTube",
+            "canal": "ESports México",
+            "url": "https://youtube.com/@esportsmexico",
+            "idioma": "Español",
+            "es_stream_principal": false
+          }
+        ]
+      }
+    },
+
+    "matches": {
+      "descripcion": "Colección de partidas con subdivisiones dinámicas (mapas, innings, cuartos, juegos) según el género del juego. Las stats de cada jugador varían según lo definido en la colección games",
+      "ejemplo_documento_shooter": {
+        "_id": "ObjectId('...')",
+        "torneo_id": "ObjectId('...')",
+        "torneo_nombre": "Copa Nacional Valorant 2024",
+        "game_id": "ObjectId('...')",
+        "juego": "Valorant",
+        "categoria_juego": "Shooter",
+        "sub_genero_juego": "FPS Táctico",
+        "ronda": "Cuartos de Final",
+        "numero_ronda": 2,
+        "formato": "BO3",
+        "fecha_programada": "2024-08-05T18:00:00Z",
+        "fecha_inicio_real": "2024-08-05T18:05:00Z",
+        "fecha_fin": "2024-08-05T20:30:00Z",
+        "estado": "finalizado",
+        "equipo_local": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Dragones MX",
+          "subdivisiones_ganadas": 2,
+          "stats_equipo": {
+            "rondas_ganadas": 36,
+            "rondas_perdidas": 31,
+            "pistol_rounds_ganados": 4
+          }
+        },
+        "equipo_visitante": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Wolves Gaming",
+          "subdivisiones_ganadas": 1,
+          "stats_equipo": {
+            "rondas_ganadas": 31,
+            "rondas_perdidas": 36,
+            "pistol_rounds_ganados": 2
+          }
+        },
+        "ganador": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Dragones MX"
+        },
+        "subdivisiones": [
+          {
+            "numero": 1,
+            "tipo": "mapa",
+            "nombre": "Ascent",
+            "seleccionado_por": "Dragones MX",
+            "puntaje_local": 13,
+            "puntaje_visitante": 9,
+            "ganador_nombre": "Dragones MX",
+            "duracion_minutos": 38,
+            "estadisticas_jugadores": [
+              {
+                "jugador_id": "ObjectId('...')",
+                "gamertag": "ShadowKiller99",
+                "equipo_nombre": "Dragones MX",
+                "personaje": "Jett",
+                "stats": {
+                  "kills": 24,
+                  "muertes": 15,
+                  "asistencias": 5,
+                  "kda": 1.93,
+                  "headshot_porcentaje": 38.2,
+                  "damage_promedio": 185,
+                  "first_kills": 4,
+                  "first_deaths": 2,
+                  "clutches_ganados": 1,
+                  "plantas_spike": 0,
+                  "desactivaciones_spike": 0
+                }
+              },
+              {
+                "jugador_id": "ObjectId('...')",
+                "gamertag": "PhantomAce",
+                "equipo_nombre": "Dragones MX",
+                "personaje": "Omen",
+                "stats": {
+                  "kills": 18,
+                  "muertes": 14,
+                  "asistencias": 8,
+                  "kda": 1.86,
+                  "headshot_porcentaje": 29.5,
+                  "damage_promedio": 162,
+                  "first_kills": 2,
+                  "first_deaths": 3,
+                  "clutches_ganados": 0,
+                  "plantas_spike": 0,
+                  "desactivaciones_spike": 0
+                }
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tipo": "mapa",
+            "nombre": "Haven",
+            "seleccionado_por": "Wolves Gaming",
+            "puntaje_local": 10,
+            "puntaje_visitante": 13,
+            "ganador_nombre": "Wolves Gaming",
+            "duracion_minutos": 42,
+            "estadisticas_jugadores": []
+          },
+          {
+            "numero": 3,
+            "tipo": "mapa",
+            "nombre": "Bind",
+            "seleccionado_por": "Decider",
+            "puntaje_local": 13,
+            "puntaje_visitante": 11,
+            "ganador_nombre": "Dragones MX",
+            "duracion_minutos": 45,
+            "estadisticas_jugadores": []
+          }
+        ],
+        "veto_mapas": [
+          { "accion": "ban", "equipo": "Dragones MX", "mapa": "Breeze" },
+          { "accion": "ban", "equipo": "Wolves Gaming", "mapa": "Icebox" },
+          { "accion": "pick", "equipo": "Dragones MX", "mapa": "Ascent" },
+          { "accion": "pick", "equipo": "Wolves Gaming", "mapa": "Haven" },
+          { "accion": "ban", "equipo": "Dragones MX", "mapa": "Split" },
+          { "accion": "ban", "equipo": "Wolves Gaming", "mapa": "Lotus" },
+          { "accion": "decider", "equipo": null, "mapa": "Bind" }
+        ],
+        "stream_url": "https://twitch.tv/esportsmexicotv/vod/12345"
+      },
+      "ejemplo_documento_beisbol": {
+        "_id": "ObjectId('...')",
+        "torneo_id": "ObjectId('...')",
+        "torneo_nombre": "Liga Nacional MLB The Show 2024",
+        "game_id": "ObjectId('...')",
+        "juego": "MLB The Show 25",
+        "categoria_juego": "Deportes",
+        "sub_genero_juego": "Béisbol",
+        "ronda": "Semifinal",
+        "numero_ronda": 3,
+        "formato": "BO1",
+        "fecha_programada": "2024-09-18T20:00:00Z",
+        "fecha_inicio_real": "2024-09-18T20:03:00Z",
+        "fecha_fin": "2024-09-18T21:15:00Z",
+        "estado": "finalizado",
+        "equipo_local": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Diablos Rojos eSports",
+          "subdivisiones_ganadas": 1,
+          "stats_equipo": {
+            "carreras_anotadas": 6,
+            "carreras_permitidas": 3,
+            "hits_equipo": 9,
+            "errores_equipo": 1
+          }
+        },
+        "equipo_visitante": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Toros Digitales",
+          "subdivisiones_ganadas": 0,
+          "stats_equipo": {
+            "carreras_anotadas": 3,
+            "carreras_permitidas": 6,
+            "hits_equipo": 5,
+            "errores_equipo": 2
+          }
+        },
+        "ganador": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Diablos Rojos eSports"
+        },
+        "subdivisiones": [
+          {
+            "numero": 1,
+            "tipo": "inning",
+            "nombre": "1er Inning",
+            "puntaje_local": 2,
+            "puntaje_visitante": 0,
+            "estadisticas_jugadores": [
+              {
+                "jugador_id": "ObjectId('...')",
+                "gamertag": "PitcherKing_MX",
+                "equipo_nombre": "Diablos Rojos eSports",
+                "personaje": null,
+                "stats": {
+                  "carreras": 1,
+                  "hits": 2,
+                  "home_runs": 1,
+                  "rbi": 2,
+                  "bases_robadas": 0,
+                  "ponches_bateador": 0,
+                  "innings_lanzados": 1.0,
+                  "ponches_pitcher": 2,
+                  "carreras_permitidas": 0,
+                  "errores_defensivos": 0
+                }
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tipo": "inning",
+            "nombre": "2do Inning",
+            "puntaje_local": 0,
+            "puntaje_visitante": 1,
+            "estadisticas_jugadores": []
+          },
+          {
+            "numero": 3,
+            "tipo": "inning",
+            "nombre": "3er Inning",
+            "puntaje_local": 1,
+            "puntaje_visitante": 0,
+            "estadisticas_jugadores": []
+          }
+        ],
+        "veto_mapas": null,
+        "stream_url": "https://twitch.tv/mlbtheshowesports/vod/67890"
+      },
+      "ejemplo_documento_moba": {
+        "_id": "ObjectId('...')",
+        "torneo_id": "ObjectId('...')",
+        "torneo_nombre": "LATAM LoL Championship 2024",
+        "game_id": "ObjectId('...')",
+        "juego": "League of Legends",
+        "categoria_juego": "MOBA",
+        "sub_genero_juego": "MOBA Clásico",
+        "ronda": "Final",
+        "numero_ronda": 5,
+        "formato": "BO5",
+        "fecha_programada": "2024-10-12T17:00:00Z",
+        "fecha_inicio_real": "2024-10-12T17:10:00Z",
+        "fecha_fin": "2024-10-12T21:45:00Z",
+        "estado": "finalizado",
+        "equipo_local": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Estral Esports",
+          "subdivisiones_ganadas": 3,
+          "stats_equipo": {
+            "dragones": 12,
+            "barones": 4,
+            "heraldos": 3,
+            "torretas_destruidas": 28,
+            "first_blood": true
+          }
+        },
+        "equipo_visitante": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "LOUD Academy",
+          "subdivisiones_ganadas": 2,
+          "stats_equipo": {
+            "dragones": 8,
+            "barones": 2,
+            "heraldos": 2,
+            "torretas_destruidas": 21,
+            "first_blood": false
+          }
+        },
+        "ganador": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Estral Esports"
+        },
+        "subdivisiones": [
+          {
+            "numero": 1,
+            "tipo": "juego",
+            "nombre": "Juego 1",
+            "puntaje_local": 1,
+            "puntaje_visitante": 0,
+            "ganador_nombre": "Estral Esports",
+            "duracion_minutos": 34,
+            "estadisticas_jugadores": [
+              {
+                "jugador_id": "ObjectId('...')",
+                "gamertag": "MidGod_LAN",
+                "equipo_nombre": "Estral Esports",
+                "personaje": "Azir",
+                "stats": {
+                  "kills": 7,
+                  "muertes": 2,
+                  "asistencias": 11,
+                  "kda": 9.0,
+                  "cs_totales": 312,
+                  "cs_por_minuto": 9.18,
+                  "oro_total": 14500,
+                  "oro_por_minuto": 426.5,
+                  "damage_total": 24300,
+                  "damage_recibido": 12100,
+                  "vision_score": 42,
+                  "wards_colocados": 12,
+                  "torretas_destruidas": 2
+                }
+              }
+            ]
+          }
+        ],
+        "veto_mapas": null,
+        "stream_url": "https://twitch.tv/laboratorioesports/vod/99999"
+      }
+    },
+
+    "users": {
+      "descripcion": "Colección de usuarios de la plataforma (pueden ser espectadores, apostadores u organizadores)",
+      "ejemplo_documento": {
+        "_id": "ObjectId('...')",
+        "username": "fanático_gamer",
+        "email": "fanatico@email.com",
+        "password_hash": "$2b$12$hash...",
+        "nombre": "Miguel Ángel Torres",
+        "avatar_url": "/avatars/fanatico.png",
+        "rol": "usuario",
+        "pais": "México",
+        "fecha_registro": "2024-01-20T10:00:00Z",
+        "monedas_virtuales": {
+          "saldo_actual": 2500,
+          "monedas_ganadas_total": 8700,
+          "monedas_apostadas_total": 6200
+        },
+        "jugador_vinculado_id": null,
+        "torneos_organizados": [],
+        "preferencias": {
+          "juegos_favoritos": ["Valorant", "League of Legends", "MLB The Show 25"],
+          "equipos_favoritos": [
+            { "equipo_id": "ObjectId('...')", "nombre": "Dragones MX" }
+          ],
+          "notificaciones": {
+            "email": true,
+            "push": true,
+            "resultados_en_vivo": true
+          }
+        },
+        "activo": true
+      }
+    },
+
+    "bets": {
+      "descripcion": "Colección de apuestas virtuales realizadas por usuarios sobre partidas de torneos",
+      "ejemplo_documento": {
+        "_id": "ObjectId('...')",
+        "usuario_id": "ObjectId('...')",
+        "username": "fanático_gamer",
+        "torneo_id": "ObjectId('...')",
+        "torneo_nombre": "Copa Nacional Valorant 2024",
+        "partida_id": "ObjectId('...')",
+        "descripcion_partida": "Cuartos de Final - Dragones MX vs Wolves Gaming",
+        "juego": "Valorant",
+        "tipo_apuesta": "ganador_partida",
+        "seleccion": {
+          "equipo_id": "ObjectId('...')",
+          "nombre": "Dragones MX"
+        },
+        "cuota": 1.65,
+        "monedas_apostadas": 200,
+        "ganancia_potencial": 330,
+        "estado": "ganada",
+        "monedas_ganadas": 330,
+        "fecha_apuesta": "2024-08-05T17:30:00Z",
+        "fecha_resolucion": "2024-08-05T20:31:00Z"
+      }
+    },
+
+    "rankings": {
+      "descripcion": "Colección de rankings globales por juego, actualizado periódicamente. Las stats destacadas varían según el género del juego",
+      "ejemplo_documento_shooter": {
+        "_id": "ObjectId('...')",
+        "game_id": "ObjectId('...')",
+        "juego": "Valorant",
+        "categoria_juego": "Shooter",
+        "sub_genero_juego": "FPS Táctico",
+        "temporada": "2024-S2",
+        "fecha_actualizacion": "2024-08-16T00:00:00Z",
+        "ranking_equipos": [
+          {
+            "posicion": 1,
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Dragones MX",
+            "puntos": 2850,
+            "torneos_jugados": 8,
+            "torneos_ganados": 1,
+            "winrate": 66.13,
+            "cambio_posicion": 2
+          },
+          {
+            "posicion": 2,
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Titans eSports",
+            "puntos": 2700,
+            "torneos_jugados": 10,
+            "torneos_ganados": 2,
+            "winrate": 62.5,
+            "cambio_posicion": -1
+          }
+        ],
+        "ranking_jugadores": [
+          {
+            "posicion": 1,
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "ShadowKiller99",
+            "equipo_nombre": "Dragones MX",
+            "puntos": 1950,
+            "winrate": 61.67,
+            "stats_destacadas": {
+              "kda_promedio": 2.18,
+              "kills_por_partida": 18.5,
+              "headshot_porcentaje": 34.7
+            },
+            "cambio_posicion": 1
+          }
+        ]
+      },
+      "ejemplo_documento_beisbol": {
+        "_id": "ObjectId('...')",
+        "game_id": "ObjectId('...')",
+        "juego": "MLB The Show 25",
+        "categoria_juego": "Deportes",
+        "sub_genero_juego": "Béisbol",
+        "temporada": "2024-S2",
+        "fecha_actualizacion": "2024-09-21T00:00:00Z",
+        "ranking_equipos": [
+          {
+            "posicion": 1,
+            "equipo_id": "ObjectId('...')",
+            "nombre": "Diablos Rojos eSports",
+            "puntos": 3100,
+            "torneos_jugados": 5,
+            "torneos_ganados": 2,
+            "winrate": 72.0,
+            "cambio_posicion": 0
+          }
+        ],
+        "ranking_jugadores": [
+          {
+            "posicion": 1,
+            "jugador_id": "ObjectId('...')",
+            "gamertag": "PitcherKing_MX",
+            "equipo_nombre": "Diablos Rojos eSports",
+            "puntos": 2100,
+            "winrate": 68.33,
+            "stats_destacadas": {
+              "promedio_bateo": 0.312,
+              "home_runs_por_partida": 0.56,
+              "era": 2.96
+            },
+            "cambio_posicion": 1
+          }
+        ]
+      }
+    }
+  },
+
+  "indices_recomendados": {
+    "games": [
+      { "campo": "nombre", "tipo": "unique" },
+      { "campo": "categoria", "tipo": "single" },
+      { "campo": "sub_genero", "tipo": "single" },
+      { "campos": ["categoria", "sub_genero"], "tipo": "compound" }
+    ],
+    "players": [
+      { "campo": "gamertag", "tipo": "unique" },
+      { "campo": "email", "tipo": "unique" },
+      { "campo": "equipo_actual.equipo_id", "tipo": "single" },
+      { "campo": "juego_principal.game_id", "tipo": "single" },
+      { "campo": "pais", "tipo": "single" },
+      { "campo": "estadisticas_por_juego.game_id", "tipo": "single" }
+    ],
+    "teams": [
+      { "campo": "nombre", "tipo": "unique" },
+      { "campo": "tag", "tipo": "unique" },
+      { "campo": "region", "tipo": "single" },
+      { "campo": "juegos_activos.game_id", "tipo": "single" },
+      { "campo": "activo", "tipo": "single" }
+    ],
+    "tournaments": [
+      { "campo": "game_id", "tipo": "single" },
+      { "campo": "estado", "tipo": "single" },
+      { "campo": "fechas.inicio_competencia", "tipo": "single" },
+      { "campos": ["game_id", "estado"], "tipo": "compound" }
+    ],
+    "matches": [
+      { "campo": "torneo_id", "tipo": "single" },
+      { "campo": "game_id", "tipo": "single" },
+      { "campo": "estado", "tipo": "single" },
+      { "campo": "fecha_programada", "tipo": "single" },
+      { "campos": ["torneo_id", "numero_ronda"], "tipo": "compound" }
+    ],
+    "users": [
+      { "campo": "username", "tipo": "unique" },
+      { "campo": "email", "tipo": "unique" }
+    ],
+    "bets": [
+      { "campo": "usuario_id", "tipo": "single" },
+      { "campo": "partida_id", "tipo": "single" },
+      { "campo": "estado", "tipo": "single" },
+      { "campos": ["usuario_id", "estado"], "tipo": "compound" }
+    ],
+    "rankings": [
+      { "campos": ["game_id", "temporada"], "tipo": "compound_unique" }
+    ]
+  },
+
+  "relaciones_entre_colecciones": {
+    "players_a_games": "players.juego_principal.game_id → games._id (referencia)",
+    "players_a_teams": "players.equipo_actual.equipo_id → teams._id (referencia)",
+    "teams_a_players": "teams.roster_actual[].jugador_id → players._id (referencia)",
+    "teams_a_games": "teams.juegos_activos[].game_id → games._id (referencia)",
+    "tournaments_a_games": "tournaments.game_id → games._id (referencia)",
+    "tournaments_a_teams": "tournaments.equipos_inscritos[].equipo_id → teams._id (referencia)",
+    "matches_a_games": "matches.game_id → games._id (referencia)",
+    "matches_a_tournaments": "matches.torneo_id → tournaments._id (referencia)",
+    "matches_a_players": "matches.subdivisiones[].estadisticas_jugadores[].jugador_id → players._id (referencia)",
+    "bets_a_users": "bets.usuario_id → users._id (referencia)",
+    "bets_a_matches": "bets.partida_id → matches._id (referencia)",
+    "bets_a_tournaments": "bets.torneo_id → tournaments._id (referencia)",
+    "rankings_a_games": "rankings.game_id → games._id (referencia)",
+    "rankings_a_teams": "rankings.ranking_equipos[].equipo_id → teams._id (referencia)",
+    "rankings_a_players": "rankings.ranking_jugadores[].jugador_id → players._id (referencia)"
+  },
+
+  "notas_de_diseno": {
+    "patron_polimorfico": "Se usa el Polymorphic Pattern de MongoDB: los documentos de matches, players y rankings tienen la misma estructura base, pero el contenido del campo 'stats' varía según el género del juego. Esto permite que un shooter tenga kills/headshots mientras un juego de béisbol tenga ERA/home_runs en el mismo campo flexible",
+    "coleccion_games_como_catalogo": "La colección 'games' actúa como catálogo/plantilla: define qué estadísticas (stats_jugador_definidas) y terminología (mapa vs inning vs cuarto) usa cada juego. La aplicación consulta este catálogo para saber qué campos mostrar en la UI y qué validar al registrar resultados",
+    "subdivisiones_genericas": "En 'matches', el campo 'subdivisiones' reemplaza el anterior 'mapas'. Cada subdivisión tiene un 'tipo' dinámico (mapa, inning, cuarto, juego, ronda) según el juego. Esto permite representar los 9 innings de béisbol, los 4 cuartos de americano o los 3 mapas de Valorant con la misma estructura",
+    "stats_como_objeto_flexible": "Las estadísticas se guardan en un objeto 'stats' cuyas claves coinciden con las 'clave' definidas en games.stats_jugador_definidas. MongoDB no requiere schema fijo, así que cada juego tiene su propio set de métricas sin campos vacíos innecesarios",
+    "patron_embedding": "Se embeben datos que se leen frecuentemente juntos (roster dentro del equipo, bracket dentro del torneo)",
+    "patron_referencia": "Se usan referencias (ObjectId) cuando los documentos son grandes o se actualizan independientemente (partidas separadas del torneo)",
+    "desnormalizacion": "Se duplican nombres (gamertag, nombre equipo, nombre juego) en documentos relacionados para evitar lookups frecuentes",
+    "rankings_dinamicos": "El campo 'stats_destacadas' en rankings varía por juego: para un FPS muestra KDA y headshots, para béisbol muestra batting average y ERA",
+    "apuestas": "Las apuestas usan monedas virtuales (no dinero real). Se resuelven automáticamente al finalizar la partida"
+  }
+}

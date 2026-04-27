@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      lang="es">
+<head>
+    <title>Detalle Equipo - E-Sports LEON BON</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white">
+            <i class="bi bi-person-badge"></i> <span th:text="${team.nombre}"></span>
+            <small class="text-secondary" th:text="'[' + ${team.tag} + ']'"></small>
+        </h1>
+        <a th:href="@{/teams}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Info general -->
+        <div class="col-md-6">
+            <div class="card bg-dark text-light">
+                <div class="card-header"><i class="bi bi-info-circle"></i> Informaci&oacute;n General</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">Nombre</dt>
+                        <dd class="col-sm-7" th:text="${team.nombre}"></dd>
+
+                        <dt class="col-sm-5">Tag</dt>
+                        <dd class="col-sm-7"><span class="badge bg-secondary" th:text="${team.tag}"></span></dd>
+
+                        <dt class="col-sm-5">Regi&oacute;n</dt>
+                        <dd class="col-sm-7" th:text="${team.region}"></dd>
+
+                        <dt class="col-sm-5">Pa&iacute;s de Origen</dt>
+                        <dd class="col-sm-7" th:text="${team.paisOrigen}"></dd>
+
+                        <dt class="col-sm-5">Descripci&oacute;n</dt>
+                        <dd class="col-sm-7" th:text="${team.descripcion}"></dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="col-md-6">
+            <div class="card bg-dark text-light">
+                <div class="card-header"><i class="bi bi-graph-up"></i> Estad&iacute;sticas del Equipo</div>
+                <div class="card-body">
+                    <div th:if="${team.estadisticasEquipo != null}">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-6">Partidas Jugadas</dt>
+                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['partidas_jugadas']}"></dd>
+
+                            <dt class="col-sm-6">Victorias</dt>
+                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['victorias']}"></dd>
+
+                            <dt class="col-sm-6">Derrotas</dt>
+                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['derrotas']}"></dd>
+
+                            <dt class="col-sm-6">Winrate</dt>
+                            <dd class="col-sm-6"><span th:text="${team.estadisticasEquipo['winrate']}"></span>%</dd>
+
+                            <dt class="col-sm-6">Torneos Ganados</dt>
+                            <dd class="col-sm-6" th:text="${team.estadisticasEquipo['torneos_ganados']}"></dd>
+                        </dl>
+                    </div>
+                    <p th:if="${team.estadisticasEquipo == null}" class="text-secondary mb-0">Sin estad&iacute;sticas disponibles</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roster actual -->
+    <div class="card bg-dark text-light mt-4" th:if="${team.rosterActual != null and !team.rosterActual.isEmpty()}">
+        <div class="card-header"><i class="bi bi-people-fill"></i> Roster Actual</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-striped mb-0 align-middle">
+                    <thead>
+                    <tr>
+                        <th>Gamertag</th>
+                        <th>Rol</th>
+                        <th>Titular</th>
+                        <th>Fecha Ingreso</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="member : ${team.rosterActual}">
+                        <td th:text="${member['gamertag']}"></td>
+                        <td th:text="${member['rol']}"></td>
+                        <td>
+                            <span th:if="${member['titular']}" class="badge bg-success">S&iacute;</span>
+                            <span th:unless="${member['titular']}" class="badge bg-secondary">Suplente</span>
+                        </td>
+                        <td th:text="${member['fecha_ingreso']}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trofeos -->
+    <div class="card bg-dark text-light mt-4" th:if="${team.trofeos != null and !team.trofeos.isEmpty()}">
+        <div class="card-header"><i class="bi bi-trophy-fill"></i> Trofeos</div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li th:each="trofeo : ${team.trofeos}" class="list-group-item bg-dark text-light border-secondary">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong th:text="${trofeo['torneo']}"></strong>
+                            <small class="text-secondary d-block">
+                                Posici&oacute;n: <span th:text="${trofeo['posicion']}"></span>
+                            </small>
+                        </div>
+                        <span class="badge bg-warning text-dark" th:text="${trofeo['fecha']}"></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Historial de torneos -->
+    <div class="card bg-dark text-light mt-4" th:if="${team.historialTorneos != null and !team.historialTorneos.isEmpty()}">
+        <div class="card-header"><i class="bi bi-clock-history"></i> Historial de Torneos</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th>Torneo</th>
+                        <th>Posici&oacute;n</th>
+                        <th>Fecha</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="torneo : ${team.historialTorneos}">
+                        <td th:text="${torneo['torneo']}"></td>
+                        <td th:text="${torneo['posicion']}"></td>
+                        <td th:text="${torneo['fecha']}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

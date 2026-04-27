@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title>Gestion de Juegos</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-accent mb-0">
+            <i class="bi bi-controller me-2"></i>Gestion de Juegos
+        </h2>
+        <a th:href="@{/admin/games/new}" class="btn btn-accent">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo Juego
+        </a>
+    </div>
+
+    <div class="card bg-dark border-secondary">
+        <div class="card-body p-0">
+            <div th:if="${#lists.isEmpty(games)}" class="text-center text-muted py-5">
+                <i class="bi bi-inbox display-4 d-block mb-3"></i>
+                <p class="mb-0">No hay juegos registrados.</p>
+                <a th:href="@{/admin/games/new}" class="btn btn-accent btn-sm mt-3">
+                    <i class="bi bi-plus-lg me-1"></i>Agregar primer juego
+                </a>
+            </div>
+
+            <table th:if="${!#lists.isEmpty(games)}"
+                   class="table table-dark table-striped table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Categoria</th>
+                    <th>Sub-genero</th>
+                    <th>Desarrollador</th>
+                    <th>Jugadores/Equipo</th>
+                    <th>Activo</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="game : ${games}">
+                    <td th:text="${game.nombre}"></td>
+                    <td th:text="${game.categoria}"></td>
+                    <td th:text="${game.subGenero}"></td>
+                    <td th:text="${game.desarrollador}"></td>
+                    <td th:text="${game.jugadoresPorEquipo}"></td>
+                    <td>
+                        <span th:if="${game.activo}" class="badge bg-success">Activo</span>
+                        <span th:unless="${game.activo}" class="badge bg-secondary">Inactivo</span>
+                    </td>
+                    <td class="text-end">
+                        <a th:href="@{/admin/games/{id}/edit(id=${game.id})}"
+                           class="btn btn-outline-warning btn-sm me-1">
+                            <i class="bi bi-pencil me-1"></i>Editar
+                        </a>
+                        <a th:href="@{/admin/games/{id}/delete(id=${game.id})}"
+                           class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('¿Estas seguro de eliminar este juego?')">
+                            <i class="bi bi-trash me-1"></i>Eliminar
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

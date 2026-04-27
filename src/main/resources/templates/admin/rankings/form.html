@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}"
+      lang="es">
+<head>
+    <title>Formulario Ranking - Admin</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <h1 class="text-white mb-4">
+        <i class="bi bi-bar-chart-line"></i>
+        <span th:if="${ranking.id == null}">Nuevo Ranking</span>
+        <span th:if="${ranking.id != null}">Editar Ranking</span>
+    </h1>
+
+    <div class="card bg-dark text-light">
+        <div class="card-body">
+            <form th:action="@{/admin/rankings/save}" th:object="${ranking}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Juego</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{juego}" required/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Game ID</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{gameId}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Categor&iacute;a Juego</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{categoriaJuego}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Sub-G&eacute;nero Juego</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{subGeneroJuego}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Temporada</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{temporada}"/>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-accent">
+                        <i class="bi bi-check-lg"></i> Guardar
+                    </button>
+                    <a th:href="@{/admin/rankings}" class="btn btn-outline-light">
+                        <i class="bi bi-x-lg"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

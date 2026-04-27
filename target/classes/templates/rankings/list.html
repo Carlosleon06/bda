@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      lang="es">
+<head>
+    <title>Rankings - E-Sports LEON BON</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white"><i class="bi bi-bar-chart-line"></i> Rankings Globales</h1>
+    </div>
+
+    <div th:each="ranking : ${rankings}" class="card bg-dark text-light mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="bi bi-joystick"></i> <span th:text="${ranking.juego}"></span>
+            </h5>
+            <span class="badge bg-info" th:text="'Temporada: ' + ${ranking.temporada}"></span>
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                <!-- Ranking Equipos -->
+                <div class="col-lg-6">
+                    <h6 class="text-warning mb-3"><i class="bi bi-people-fill"></i> Ranking Equipos</h6>
+                    <div class="table-responsive" th:if="${ranking.rankingEquipos != null and !ranking.rankingEquipos.isEmpty()}">
+                        <table class="table table-dark table-striped table-sm mb-0 align-middle">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Puntos</th>
+                                <th>Torneos</th>
+                                <th>Winrate</th>
+                                <th>Cambio</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="equipo : ${ranking.rankingEquipos}">
+                                <td th:text="${equipo['posicion']}"></td>
+                                <td th:text="${equipo['nombre']}"></td>
+                                <td th:text="${equipo['puntos']}"></td>
+                                <td th:text="${equipo['torneos_jugados']}"></td>
+                                <td><span th:text="${equipo['winrate']}"></span>%</td>
+                                <td>
+                                    <span th:if="${equipo['cambio'] != null and equipo['cambio'] > 0}" class="text-success">
+                                        <i class="bi bi-arrow-up"></i> <span th:text="${equipo['cambio']}"></span>
+                                    </span>
+                                    <span th:if="${equipo['cambio'] != null and equipo['cambio'] < 0}" class="text-danger">
+                                        <i class="bi bi-arrow-down"></i> <span th:text="${equipo['cambio']}"></span>
+                                    </span>
+                                    <span th:if="${equipo['cambio'] == null or equipo['cambio'] == 0}" class="text-secondary">
+                                        <i class="bi bi-dash"></i> 0
+                                    </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p th:if="${ranking.rankingEquipos == null or ranking.rankingEquipos.isEmpty()}" class="text-secondary">Sin datos de equipos</p>
+                </div>
+
+                <!-- Ranking Jugadores -->
+                <div class="col-lg-6">
+                    <h6 class="text-info mb-3"><i class="bi bi-person-fill"></i> Ranking Jugadores</h6>
+                    <div class="table-responsive" th:if="${ranking.rankingJugadores != null and !ranking.rankingJugadores.isEmpty()}">
+                        <table class="table table-dark table-striped table-sm mb-0 align-middle">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Gamertag</th>
+                                <th>Equipo</th>
+                                <th>Puntos</th>
+                                <th>Winrate</th>
+                                <th>Cambio</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="jugador : ${ranking.rankingJugadores}">
+                                <td th:text="${jugador['posicion']}"></td>
+                                <td th:text="${jugador['gamertag']}"></td>
+                                <td th:text="${jugador['equipo']}"></td>
+                                <td th:text="${jugador['puntos']}"></td>
+                                <td><span th:text="${jugador['winrate']}"></span>%</td>
+                                <td>
+                                    <span th:if="${jugador['cambio'] != null and jugador['cambio'] > 0}" class="text-success">
+                                        <i class="bi bi-arrow-up"></i> <span th:text="${jugador['cambio']}"></span>
+                                    </span>
+                                    <span th:if="${jugador['cambio'] != null and jugador['cambio'] < 0}" class="text-danger">
+                                        <i class="bi bi-arrow-down"></i> <span th:text="${jugador['cambio']}"></span>
+                                    </span>
+                                    <span th:if="${jugador['cambio'] == null or jugador['cambio'] == 0}" class="text-secondary">
+                                        <i class="bi bi-dash"></i> 0
+                                    </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p th:if="${ranking.rankingJugadores == null or ranking.rankingJugadores.isEmpty()}" class="text-secondary">Sin datos de jugadores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(rankings)}" class="text-center text-secondary py-5">
+        <i class="bi bi-inbox display-4 d-block mb-3"></i>
+        <p>No hay rankings disponibles.</p>
+    </div>
+
+</main>
+</body>
+</html>

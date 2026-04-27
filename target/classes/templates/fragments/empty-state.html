@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="emptyState (iconClass, title, description, ctaHref, ctaLabel)"
+     class="text-center text-secondary py-5 px-3 border border-secondary rounded-3 bg-dark bg-opacity-50">
+    <i class="display-4 d-block mb-3" th:classappend="${iconClass}"></i>
+    <h5 class="text-white mb-2" th:text="${title}">Sin resultados</h5>
+    <p class="mb-4" th:if="${description != null}" th:text="${description}"></p>
+    <a th:if="${ctaHref != null and ctaLabel != null}" th:href="${ctaHref}" class="btn btn-accent" th:text="${ctaLabel}"></a>
+</div>
+</body>
+</html>

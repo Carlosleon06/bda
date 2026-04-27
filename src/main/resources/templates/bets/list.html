@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      lang="es">
+<head>
+    <title>Apuestas - E-Sports LEON BON</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white"><i class="bi bi-cash-stack"></i> Apuestas</h1>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Torneo</th>
+                <th>Partida</th>
+                <th>Selecci&oacute;n</th>
+                <th>Cuota</th>
+                <th>Apostado</th>
+                <th>Estado</th>
+                <th>Ganancia</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bet : ${bets}">
+                <td th:text="${bet.username}"></td>
+                <td th:text="${bet.torneoNombre}"></td>
+                <td th:text="${bet.descripcionPartida}"></td>
+                <td th:text="${bet.seleccion != null ? bet.seleccion['nombre'] : 'N/A'}"></td>
+                <td th:text="${bet.cuota}"></td>
+                <td th:text="${bet.monedasApostadas}"></td>
+                <td>
+                    <span th:if="${bet.estado == 'ganada'}" class="badge bg-success" th:text="${bet.estado}"></span>
+                    <span th:if="${bet.estado == 'perdida'}" class="badge bg-danger" th:text="${bet.estado}"></span>
+                    <span th:if="${bet.estado == 'pendiente'}" class="badge bg-warning text-dark" th:text="${bet.estado}"></span>
+                    <span th:if="${bet.estado != 'ganada' and bet.estado != 'perdida' and bet.estado != 'pendiente'}"
+                          class="badge bg-secondary" th:text="${bet.estado}"></span>
+                </td>
+                <td th:text="${bet.monedasGanadas}"></td>
+                <td>
+                    <a th:href="@{/bets/{id}(id=${bet.id})}" class="btn btn-sm btn-accent" th:attr="aria-label=${'Ver apuesta de ' + bet.username}">
+                        <i class="bi bi-eye" aria-hidden="true"></i> Ver
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${#lists.isEmpty(bets)}">
+        <div th:replace="~{fragments/empty-state :: emptyState('bi bi-cash-stack', 'Sin apuestas', 'No hay apuestas registradas en el sistema.', @{/}, 'Ir al inicio')}"></div>
+    </div>
+
+</main>
+</body>
+</html>

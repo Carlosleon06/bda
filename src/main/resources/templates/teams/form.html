@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      lang="es">
+<head>
+    <title>Formulario Equipo - E-Sports LEON BON</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <h1 class="text-white mb-4">
+        <i class="bi bi-person-badge"></i>
+        <span th:if="${team.id == null}">Nuevo Equipo</span>
+        <span th:if="${team.id != null}">Editar Equipo</span>
+    </h1>
+
+    <div class="card bg-dark text-light">
+        <div class="card-body">
+            <form th:action="@{/teams/save}" th:object="${team}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{nombre}" required/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Tag</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{tag}" required/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Logo URL</label>
+                        <input type="url" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{logoUrl}"/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Regi&oacute;n</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{region}"/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Pa&iacute;s de Origen</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               th:field="*{paisOrigen}"/>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Descripci&oacute;n</label>
+                        <textarea class="form-control bg-dark text-light border-secondary" rows="3"
+                                  th:field="*{descripcion}"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-accent">
+                        <i class="bi bi-check-lg"></i> Guardar
+                    </button>
+                    <a th:href="@{/teams}" class="btn btn-outline-light">
+                        <i class="bi bi-x-lg"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

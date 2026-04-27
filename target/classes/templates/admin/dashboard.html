@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}"
+      lang="es">
+<head>
+    <title>Dashboard Admin</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <h2 class="mb-4"><i class="bi bi-speedometer2 text-neon me-2"></i>Dashboard</h2>
+
+    <!-- Stat cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-neon mb-2"><i class="bi bi-joystick"></i></div>
+                    <div class="stat-number" th:text="${totalGames}">0</div>
+                    <div class="stat-label">Juegos</div>
+                    <a th:href="@{/admin/games}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-purple mb-2"><i class="bi bi-people"></i></div>
+                    <div class="stat-number" th:text="${totalPlayers}">0</div>
+                    <div class="stat-label">Jugadores</div>
+                    <a th:href="@{/admin/players}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-neon mb-2"><i class="bi bi-person-badge"></i></div>
+                    <div class="stat-number" th:text="${totalTeams}">0</div>
+                    <div class="stat-label">Equipos</div>
+                    <a th:href="@{/admin/teams}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-purple mb-2"><i class="bi bi-trophy"></i></div>
+                    <div class="stat-number" th:text="${totalTournaments}">0</div>
+                    <div class="stat-label">Torneos</div>
+                    <a th:href="@{/admin/tournaments}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-neon mb-2"><i class="bi bi-lightning"></i></div>
+                    <div class="stat-number" th:text="${totalMatches}">0</div>
+                    <div class="stat-label">Partidas</div>
+                    <a th:href="@{/admin/matches}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-purple mb-2"><i class="bi bi-cash-stack"></i></div>
+                    <div class="stat-number" th:text="${totalBets}">0</div>
+                    <div class="stat-label">Apuestas</div>
+                    <a th:href="@{/admin/bets}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-neon mb-2"><i class="bi bi-person-gear"></i></div>
+                    <div class="stat-number" th:text="${totalUsers}">0</div>
+                    <div class="stat-label">Usuarios</div>
+                    <a th:href="@{/admin/users}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100">
+                <div class="card-body text-center py-4">
+                    <div class="stat-icon text-purple mb-2"><i class="bi bi-bar-chart-line"></i></div>
+                    <div class="stat-number" th:text="${totalRankings}">0</div>
+                    <div class="stat-label">Rankings</div>
+                    <a th:href="@{/admin/rankings}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apuestas Pendientes -->
+    <div class="card mb-5">
+        <div class="card-header d-flex align-items-center justify-content-between py-3">
+            <h5 class="mb-0"><i class="bi bi-clock-history text-neon me-2"></i>Apuestas Pendientes</h5>
+            <a th:href="@{/admin/bets}" class="btn btn-sm btn-accent">Ver todas</a>
+        </div>
+        <div class="card-body p-0">
+            <div th:if="${#lists.isEmpty(pendingBets)}" class="text-center text-muted py-4">
+                <i class="bi bi-check-circle fs-3 d-block mb-2"></i>
+                No hay apuestas pendientes
+            </div>
+            <div class="table-responsive" th:unless="${#lists.isEmpty(pendingBets)}">
+                <table class="table table-hover table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Juego</th>
+                        <th>Partida</th>
+                        <th class="text-end">Monedas</th>
+                        <th class="text-end">Cuota</th>
+                        <th class="text-end">Ganancia Potencial</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="bet : ${pendingBets}">
+                        <td>
+                            <i class="bi bi-person-fill text-neon me-1"></i>
+                            <span th:text="${bet.username}">user</span>
+                        </td>
+                        <td th:text="${bet.juego}">-</td>
+                        <td th:text="${bet.descripcionPartida}">-</td>
+                        <td class="text-end fw-bold" th:text="${bet.monedasApostadas}">0</td>
+                        <td class="text-end" th:text="${bet.cuota}">0</td>
+                        <td class="text-end text-neon fw-bold" th:text="${bet.gananciaPotencial}">0</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usuarios Registrados -->
+    <div class="card mb-4">
+        <div class="card-header d-flex align-items-center justify-content-between py-3">
+            <h5 class="mb-0"><i class="bi bi-people-fill text-purple me-2"></i>Usuarios Registrados</h5>
+            <a th:href="@{/admin/users}" class="btn btn-sm btn-accent">Ver todos</a>
+        </div>
+        <div class="card-body p-0">
+            <div th:if="${#lists.isEmpty(recentUsers)}" class="text-center text-muted py-4">
+                <i class="bi bi-person-x fs-3 d-block mb-2"></i>
+                No hay usuarios registrados
+            </div>
+            <div class="table-responsive" th:unless="${#lists.isEmpty(recentUsers)}">
+                <table class="table table-hover table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th class="text-center">Activo</th>
+                        <th class="text-end">Monedas</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="user : ${recentUsers}">
+                        <td>
+                            <i class="bi bi-person-fill text-neon me-1"></i>
+                            <span th:text="${user.username}">user</span>
+                        </td>
+                        <td th:text="${user.email}">email@example.com</td>
+                        <td>
+                            <span class="badge bg-info" th:text="${user.rol}">USER</span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${user.activo}" class="badge bg-success">
+                                <i class="bi bi-check-lg"></i> S&iacute;
+                            </span>
+                            <span th:unless="${user.activo}" class="badge bg-danger">
+                                <i class="bi bi-x-lg"></i> No
+                            </span>
+                        </td>
+                        <td class="text-end fw-bold" th:text="${user.monedasVirtuales}">0</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

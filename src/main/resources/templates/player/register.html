@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}"
+      lang="es">
+<head>
+    <title>Registrarme como Jugador - E-Sports LEON BON</title>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white"><i class="bi bi-person-plus"></i> Registrarme como Jugador</h1>
+        <a th:href="@{/profile}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Volver al perfil
+        </a>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span></div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card bg-dark text-light">
+                <div class="card-header"><i class="bi bi-controller"></i> Crea tu perfil competitivo</div>
+                <div class="card-body p-4">
+                    <form th:action="@{/player/register}" method="post">
+                        <div class="mb-3">
+                            <label for="gamertag" class="form-label">Gamertag</label>
+                            <input type="text" class="form-control" id="gamertag" name="gamertag"
+                                   placeholder="Tu nombre de jugador &uacute;nico" required>
+                            <small class="text-muted">Este ser&aacute; tu identificador p&uacute;blico como jugador competitivo.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="gameId" class="form-label">Juego principal</label>
+                            <select class="form-select" id="gameId" name="gameId" required
+                                    onchange="document.getElementById('gameName').value = this.options[this.selectedIndex].text">
+                                <option value="">Selecciona un juego...</option>
+                                <option th:each="game : ${games}" th:value="${game.id}" th:text="${game.nombre}"></option>
+                            </select>
+                            <input type="hidden" id="gameName" name="gameName">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rol" class="form-label">Rol / Posici&oacute;n</label>
+                            <input type="text" class="form-control" id="rol" name="rol"
+                                   placeholder="ej: Duelista, Pitcher, Quarterback, etc." required>
+                            <small class="text-muted">Depende del juego que elijas.</small>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Tu nombre real, email y pa&iacute;s se tomar&aacute;n de tu perfil de usuario.
+                            Podr&aacute;s editar tu perfil de jugador desde el panel de administraci&oacute;n o pidiendo al admin.
+                        </div>
+
+                        <button type="submit" class="btn btn-accent btn-lg w-100">
+                            <i class="bi bi-person-plus"></i> Crear mi perfil de jugador
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>
