@@ -28,7 +28,8 @@ public class AdminMatchController {
     @GetMapping("/{id}")
     public String detail(@PathVariable String id, Model model) {
         Optional<Match> match = matchService.findById(id);
-        match.ifPresent(m -> model.addAttribute("match", m));
+        if (match.isEmpty()) return "redirect:/admin/matches";
+        model.addAttribute("match", match.get());
         return "admin/matches/detail";
     }
 
@@ -43,7 +44,8 @@ public class AdminMatchController {
     @GetMapping("/{id}/edit")
     public String edit(@PathVariable String id, Model model) {
         Optional<Match> match = matchService.findById(id);
-        match.ifPresent(m -> model.addAttribute("match", m));
+        if (match.isEmpty()) return "redirect:/admin/matches";
+        model.addAttribute("match", match.get());
         model.addAttribute("games", gameService.findAll());
         model.addAttribute("tournaments", tournamentService.findAll());
         return "admin/matches/form";
@@ -51,6 +53,9 @@ public class AdminMatchController {
 
     @PostMapping("/save")
     public String save(@ModelAttribute Match match) {
+        if (match.getId() != null && match.getId().isBlank()) {
+            match.setId(null);
+        }
         matchService.save(match);
         return "redirect:/admin/matches";
     }

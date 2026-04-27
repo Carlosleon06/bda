@@ -36,7 +36,8 @@ public class AdminPlayerController {
     @GetMapping("/{id}/edit")
     public String edit(@PathVariable String id, Model model) {
         Optional<Player> player = playerService.findById(id);
-        player.ifPresent(p -> model.addAttribute("player", p));
+        if (player.isEmpty()) return "redirect:/admin/players";
+        model.addAttribute("player", player.get());
         model.addAttribute("games", gameService.findAll());
         model.addAttribute("teams", teamService.findAll());
         return "admin/players/form";
@@ -44,6 +45,9 @@ public class AdminPlayerController {
 
     @PostMapping("/save")
     public String save(@ModelAttribute Player player) {
+        if (player.getId() != null && player.getId().isBlank()) {
+            player.setId(null);
+        }
         playerService.save(player);
         return "redirect:/admin/players";
     }

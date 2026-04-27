@@ -33,13 +33,17 @@ public class AdminTeamController {
     @GetMapping("/{id}/edit")
     public String edit(@PathVariable String id, Model model) {
         Optional<Team> team = teamService.findById(id);
-        team.ifPresent(t -> model.addAttribute("team", t));
+        if (team.isEmpty()) return "redirect:/admin/teams";
+        model.addAttribute("team", team.get());
         model.addAttribute("games", gameService.findAll());
         return "admin/teams/form";
     }
 
     @PostMapping("/save")
     public String save(@ModelAttribute Team team) {
+        if (team.getId() != null && team.getId().isBlank()) {
+            team.setId(null);
+        }
         teamService.save(team);
         return "redirect:/admin/teams";
     }

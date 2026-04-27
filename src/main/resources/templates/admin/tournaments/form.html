@@ -32,20 +32,17 @@
                     <!-- Juego (dropdown dinámico desde BD) -->
                     <div class="col-md-6">
                         <label class="form-label">Juego <span class="text-danger">*</span></label>
-                        <select id="gameSelect" class="form-select bg-dark text-light border-secondary"
+                        <select id="gameSelect" th:field="*{juego}"
+                                class="form-select bg-dark text-light border-secondary"
                                 onchange="autoFillGameFields(this)" required>
                             <option value="">— Seleccionar juego —</option>
                             <option th:each="game : ${games}"
                                     th:value="${game.nombre}"
                                     th:text="${game.nombre}"
                                     th:attr="data-categoria=${game.categoria},
-                                             data-subgenero=${game.subGenero},
-                                             data-id=${game.id}"
-                                    th:selected="${tournament.juego != null and tournament.juego == game.nombre}">
+                                             data-subgenero=${game.subGenero}">
                             </option>
                         </select>
-                        <!-- campo hidden que recibe el valor para bind con el modelo -->
-                        <input type="hidden" id="juegoHidden" th:field="*{juego}"/>
                     </div>
 
                     <!-- Categoría (auto-rellenado, solo lectura) -->
@@ -160,27 +157,15 @@
     // Auto-rellena categoría y sub-género al seleccionar un juego
     function autoFillGameFields(select) {
         const opt = select.options[select.selectedIndex];
-        document.getElementById('juegoHidden').value    = opt.value;
-        document.getElementById('categoriaJuego').value  = opt.dataset.categoria  || '';
-        document.getElementById('subGeneroJuego').value  = opt.dataset.subgenero   || '';
+        document.getElementById('categoriaJuego').value = opt.dataset.categoria || '';
+        document.getElementById('subGeneroJuego').value = opt.dataset.subgenero  || '';
     }
 
-    // Al cargar la página en modo EDICIÓN, sincronizar el select con el valor guardado
+    // Al cargar la página en modo EDICIÓN, sincronizar campos de solo lectura
     document.addEventListener('DOMContentLoaded', function () {
-        const hidden = document.getElementById('juegoHidden');
         const select = document.getElementById('gameSelect');
-        if (hidden.value) {
-            for (let i = 0; i < select.options.length; i++) {
-                if (select.options[i].value === hidden.value) {
-                    select.selectedIndex = i;
-                    // Rellenar si los campos de solo lectura están vacíos (creación nueva)
-                    const cat = document.getElementById('categoriaJuego');
-                    const sub = document.getElementById('subGeneroJuego');
-                    if (!cat.value) cat.value = select.options[i].dataset.categoria || '';
-                    if (!sub.value) sub.value = select.options[i].dataset.subgenero  || '';
-                    break;
-                }
-            }
+        if (select && select.selectedIndex > 0) {
+            autoFillGameFields(select);
         }
     });
 </script>

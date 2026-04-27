@@ -35,7 +35,10 @@ public class TournamentController {
     @GetMapping("/{id}")
     public String detail(@PathVariable String id, Model model) {
         Optional<Tournament> tournament = tournamentService.findById(id);
-        tournament.ifPresent(t -> model.addAttribute("tournament", t));
+        if (tournament.isEmpty()) {
+            return "redirect:/tournaments";
+        }
+        model.addAttribute("tournament", tournament.get());
         return "tournaments/detail";
     }
 }

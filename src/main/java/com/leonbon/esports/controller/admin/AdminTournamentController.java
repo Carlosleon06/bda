@@ -26,7 +26,8 @@ public class AdminTournamentController {
     @GetMapping("/{id}")
     public String detail(@PathVariable String id, Model model) {
         Optional<Tournament> tournament = tournamentService.findById(id);
-        tournament.ifPresent(t -> model.addAttribute("tournament", t));
+        if (tournament.isEmpty()) return "redirect:/admin/tournaments";
+        model.addAttribute("tournament", tournament.get());
         return "admin/tournaments/detail";
     }
 
@@ -40,13 +41,19 @@ public class AdminTournamentController {
     @GetMapping("/{id}/edit")
     public String edit(@PathVariable String id, Model model) {
         Optional<Tournament> tournament = tournamentService.findById(id);
-        tournament.ifPresent(t -> model.addAttribute("tournament", t));
+        if (tournament.isEmpty()) return "redirect:/admin/tournaments";
+        model.addAttribute("tournament", tournament.get());
         model.addAttribute("games", gameService.findAll());
         return "admin/tournaments/form";
     }
 
     @PostMapping("/save")
     public String save(@ModelAttribute Tournament tournament) {
+        // Si el id llega como string vacío desde el form, lo ponemos null
+        // para que MongoDB genere un ObjectId nuevo
+        if (tournament.getId() != null && tournament.getId().isBlank()) {
+            tournament.setId(null);
+        }
         tournamentService.save(tournament);
         return "redirect:/admin/tournaments";
     }
